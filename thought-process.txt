@@ -1,0 +1,148 @@
+Casita fork — thought process & implementation notes
+======================================================
+
+Motivation
+----------
+
+- Casita was hard-coded to one household (dogs, trails, bakeries). I wanted
+  preferences to be data-driven and filterable without rewriting Python.
+
+- I approached this by asking how to generalize the tool for a wider audience.
+  If I were using it without a car, I'd want public transit and a grocery store
+  within walking distance. Someone with a family might care more about schools.
+
+- My family moved from Sunnyvale to Morgan Hill a few years ago. I asked my
+  parents what they looked for in a house. Fire and earthquake risk came up.
+  That's more of a homeowner concern, but in SF it's still something renters
+  notice.
+
+- My first college apartment was next to a monorail line — before I got used
+  to it, the train drove me nuts. My parents vetoed a house because it was too
+  close to Caltrain; we'd have heard every pass-by. I wanted rail distance as a
+  filter (noise proxy, not measured decibels).
+
+
+Product goals (what "done" looked like)
+---------------------------------------
+
+1. Generalize hard-coded ranking assumptions into a preference model.
+2. Enrich listings with location context (transit, grocery, schools, fire, quake).
+3. Expose filters on the static index UI without a backend.
+4. Keep `uv run casita demo` working offline with a sanitized fixture.
+
+
+Architecture (how it fits together)
+-----------------------------------
+
+Pipeline (unchanged shape):
+
+  scrape → SQLite → enrich (Gemini + place context) → render static site
+
+New pieces:
+
+  prefs.py + prefs/*.json     Declarative filter/rank profile (default = classic Casita)
+  place_context.py            Joins committed data/ extracts onto listings
+  filters.py                  Server-side filter + sort when CASITA_PREFS is set
+  html.py SEARCH_JS           Client-side same rules via data-* on each card
+  scripts/build_*.py          Offline builders for transit, risk, schools, groceries
+
+Key design choices:
+
+- Two filter surfaces, one contract: Server (filters.py) for CLI; browser
+  (SEARCH_JS) for the demo UI. Both read the same listing fields / data-* attrs.
+
+- Exact vs threshold filters: Beds/baths = exact match in UI; price/school/rail
+  = minimum thresholds; walk/drive = max minutes.
+
+- School score: CDE Dashboard color → 2–10 composite (not GreatSchools).
+  Nearest school by coords, not attendance zones — documented in UI note.
+
+- Rail distance: Meters to nearest rail line as a noise proxy; higher filter
+  value = require more distance from tracks.
+
+- Routes API resilience: 401/403/429 disables Routes for the rest of the run;
+  haversine estimates fill gaps (walk.py).
+
+
+What I built (file map)
+-----------------------
+
+Preference & filtering
+  src/casita/prefs.py              Pydantic schema + load CASITA_PREFS / JSON files
+  src/casita/prefs/default.json    Classic behavior, new filters off
+  src/casita/prefs/no_car.json     Example preset (transit-focused)
+  src/casita/filters.py            passes_prefs(), filter_listings(), apply_prefs()
+
+Location context
+  src/casita/place_context.py      apply_context() — transit, grocery, school, risk
+  src/casita/geo_join.py           Point-in-polygon for fire/quake zones
+  src/casita/data/*.json|geojson   Committed offline extracts
+  scripts/build_place_data.py      GTFS/OSM/CalFIRE public sources
+  scripts/build_schools_cde.py     CA School Dashboard → schools.json
+  scripts/build_place_data_google.py  Optional grocery refresh (Places API)
+  scripts/backfill_context.py      Join context onto demo fixture
+
+UI
+  src/casita/html.py               Prefs panel, data-* on cards, SEARCH_JS filters
+  src/casita/listing_page.py       Detail: fire/seismic, grocery, school, transit
+
+Data model & storage
+  src/casita/models.py             New columns: transit_*, grocery_*, school_*, risk
+  src/casita/storage.py            Migrations + read/write
+
+Routing / resilience
+  src/casita/walk.py               Routes key split, 429 fail-fast, ensure_walk_minutes
+
+Scraper / live-run fixes
+  src/casita/zumper.py             List beds/baths/price parsing
+  src/casita/craigslist.py         Scroll / TargetClosedError handling
+  src/casita/browser.py              Softer shutdown
+
+Tests
+  tests/test_prefs_filters.py      Pure filter logic
+  tests/test_walk.py               Routes offline / 429 behavior
+  tests/test_demo.py               Fixture render smoke
+  tests/test_zumper.py             Parser regression
+
+
+Trade-offs I accepted
+---------------------
+
+- Client-side filters only on index — no URL persistence for prefs yet.
+- School score is a proxy (nearest school), not enrollment boundaries.
+- Rail filter is distance-based, not measured noise.
+- Live Routes quota can force haversine for a run; re-enrich later for API rows.
+- Flood risk dropped; fire + seismic kept for v1.
+
+
+What surprised me / what I'd do next
+------------------------------------
+
+Surprises:
+- Min beds felt broken because the corpus is mostly 2–3 BR; exact-match UX is clearer.
+
+Next (if I had more time):
+- Persist prefs in localStorage or hash params.
+- Promote live casita.db → sanitized demo fixture after review.
+- Optional `--prefs no_car.json` in demo render for preset showcase.
+
+
+Interview talking points
+------------------------
+
+1. Problem: "Casita ranked well but you couldn't turn filters on/off..."
+2. Approach: "I lifted prefs into JSON and mirrored them in the static UI..."
+3. Hard part: "Keeping demo offline while live enrich uses Routes/Places..."
+4. Result: "143-listing demo with dog/transit/risk/school filters, tests green"
+
+
+Commands I used
+---------------
+
+  uv run casita demo
+  uv run casita search --headed --local
+  uv run casita enrich --local
+  uv run casita show --local
+  CASITA_ROUTES_OFFLINE=1 uv run python scripts/backfill_context.py
+  uv run pytest tests/test_prefs_filters.py tests/test_demo.py tests/test_walk.py -q
+  uv run python scripts/validate_public.py
