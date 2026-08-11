@@ -1,0 +1,3710 @@
+[
+  {
+    "id": "cde-38684780119958",
+    "cds": "38684780119958",
+    "name": "Academy (The)- SF @McAteer",
+    "lat": 37.745874,
+    "lng": -122.44998,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653346068308",
+    "cds": "21653346068308",
+    "name": "Adaline E. Kent Middle",
+    "lat": 37.952639,
+    "lng": -122.54926,
+    "county": "Marin",
+    "district": "Kentfield Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040695",
+    "cds": "38684786040695",
+    "name": "Alamo Elementary",
+    "lat": 37.783124,
+    "lng": -122.48219,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040703",
+    "cds": "38684786040703",
+    "name": "Alvarado Elementary",
+    "lat": 37.753675,
+    "lng": -122.43873,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653346024319",
+    "cds": "21653346024319",
+    "name": "Anthony G. Bacich Elementary",
+    "lat": 37.952814,
+    "lng": -122.53824,
+    "county": "Marin",
+    "district": "Kentfield Elementary",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786062020",
+    "cds": "38684786062020",
+    "name": "Aptos Middle",
+    "lat": 37.730234,
+    "lng": -122.46623,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654822131340",
+    "cds": "21654822131340",
+    "name": "Archie Williams High",
+    "lat": 37.984157,
+    "lng": -122.57197,
+    "county": "Marin",
+    "district": "Tamalpais Union High",
+    "rating": 9.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040737",
+    "cds": "38684786040737",
+    "name": "Argonne Elementary",
+    "lat": 37.77515,
+    "lng": -122.47679,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830387",
+    "cds": "38684783830387",
+    "name": "Asawa (Ruth) SF Sch of the Arts, A Public School",
+    "lat": 37.745874,
+    "lng": -122.44998,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586024756",
+    "cds": "21654586024756",
+    "name": "Bahia Vista Elementary",
+    "lat": 37.966654,
+    "lng": -122.49807,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 2.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830288",
+    "cds": "38684783830288",
+    "name": "Balboa High",
+    "lat": 37.722073,
+    "lng": -122.43985,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.5,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654256024616",
+    "cds": "21654256024616",
+    "name": "Bel Aire Elementary",
+    "lat": 37.902636,
+    "lng": -122.49977,
+    "county": "Marin",
+    "district": "Reed Union Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21733616051627",
+    "cds": "21733616051627",
+    "name": "Bodega Bay Elementary",
+    "lat": 38.33448,
+    "lng": -123.04484,
+    "county": "Marin",
+    "district": "Shoreline Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653006024137",
+    "cds": "21653006024137",
+    "name": "Bolinas-Stinson Elementary",
+    "lat": 37.909873,
+    "lng": -122.68812,
+    "county": "Marin",
+    "district": "Bolinas-Stinson Union",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21750026024681",
+    "cds": "21750026024681",
+    "name": "Brookside Elementary",
+    "lat": 37.99067,
+    "lng": -122.57551,
+    "county": "Marin",
+    "district": "Ross Valley Elementary",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780132241",
+    "cds": "38684780132241",
+    "name": "Brown Jr. (Willie L) Middle",
+    "lat": 37.735911,
+    "lng": -122.39969,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040778",
+    "cds": "38684786040778",
+    "name": "Bryant Elementary",
+    "lat": 37.751628,
+    "lng": -122.4049,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786062046",
+    "cds": "38684786062046",
+    "name": "Buena Vista/ Horace Mann K-8",
+    "lat": 37.753715,
+    "lng": -122.41974,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830254",
+    "cds": "38684783830254",
+    "name": "Burton (Phillip and Sala) Academic High",
+    "lat": 37.720698,
+    "lng": -122.40507,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040752",
+    "cds": "38684786040752",
+    "name": "Carmichael (Bessie)/FEC",
+    "lat": 37.775856,
+    "lng": -122.40674,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786093496",
+    "cds": "38684786093496",
+    "name": "Carver (George Washington) Elementary",
+    "lat": 37.732403,
+    "lng": -122.38638,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041149",
+    "cds": "38684786041149",
+    "name": "Chavez (Cesar) Elementary",
+    "lat": 37.75488,
+    "lng": -122.41541,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 2.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786113252",
+    "cds": "38684786113252",
+    "name": "Chin (John Yehall) Elementary",
+    "lat": 37.79831,
+    "lng": -122.40317,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780120386",
+    "cds": "38684780120386",
+    "name": "Chinese Immersion School at DeAvila",
+    "lat": 37.769464,
+    "lng": -122.44429,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780107300",
+    "cds": "38684780107300",
+    "name": "City Arts & Leadership Academy",
+    "lat": 37.721751,
+    "lng": -122.44486,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.5,
+    "indicators": {
+      "ela": 2.0,
+      "math": 4.0,
+      "elp": 6.0,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040828",
+    "cds": "38684786040828",
+    "name": "Clarendon Alternative Elementary",
+    "lat": 37.752989,
+    "lng": -122.45611,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040836",
+    "cds": "38684786040836",
+    "name": "Cleveland Elementary",
+    "lat": 37.720733,
+    "lng": -122.42904,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 2.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040968",
+    "cds": "38684786040968",
+    "name": "Cobb (William L.) Elementary",
+    "lat": 37.788174,
+    "lng": -122.43918,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586024764",
+    "cds": "21654586024764",
+    "name": "Coleman Elementary",
+    "lat": 37.978311,
+    "lng": -122.51993,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 8.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653670129148",
+    "cds": "21653670129148",
+    "name": "Cove",
+    "lat": 37.921165,
+    "lng": -122.49934,
+    "county": "Marin",
+    "district": "Larkspur-Corte Madera",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786112601",
+    "cds": "38684786112601",
+    "name": "Creative Arts Charter",
+    "lat": 37.78003,
+    "lng": -122.43543,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654256024632",
+    "cds": "21654256024632",
+    "name": "Del Mar Middle",
+    "lat": 37.893138,
+    "lng": -122.48086,
+    "county": "Marin",
+    "district": "Reed Union Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786059869",
+    "cds": "38684786059869",
+    "name": "Denman (James) Middle",
+    "lat": 37.721993,
+    "lng": -122.44331,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.7,
+    "indicators": {
+      "ela": 4.0,
+      "math": 6.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830064",
+    "cds": "38684783830064",
+    "name": "Downtown High",
+    "lat": 37.760939,
+    "lng": -122.40407,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.5,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": 2.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654746024889",
+    "cds": "21654746024889",
+    "name": "Dr. Martin Luther King Jr. Academy",
+    "lat": 37.873619,
+    "lng": -122.51252,
+    "county": "Marin",
+    "district": "Sausalito Marin City",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786104673",
+    "cds": "38684786104673",
+    "name": "Drew (Charles) College Preparatory Academy",
+    "lat": 37.731779,
+    "lng": -122.39355,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653916024418",
+    "cds": "21653916024418",
+    "name": "Edna Maguire Elementary",
+    "lat": 37.907384,
+    "lng": -122.52375,
+    "county": "Marin",
+    "district": "Mill Valley Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040950",
+    "cds": "38684786040950",
+    "name": "El Dorado Elementary",
+    "lat": 37.719265,
+    "lng": -122.40673,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786062038",
+    "cds": "38684786062038",
+    "name": "Everett Middle",
+    "lat": 37.763667,
+    "lng": -122.42858,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780111427",
+    "cds": "38684780111427",
+    "name": "Feinstein (Dianne) Elementary",
+    "lat": 37.739964,
+    "lng": -122.48185,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780118141",
+    "cds": "38684780118141",
+    "name": "Five Keys Independence HS (SF Sheriff's)",
+    "lat": 37.77717,
+    "lng": -122.40214,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": 2.0,
+      "grad": 2.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041347",
+    "cds": "38684786041347",
+    "name": "Flynn (Leonard R.) Elementary",
+    "lat": 37.74819,
+    "lng": -122.41203,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786059844",
+    "cds": "38684786059844",
+    "name": "Francisco Middle",
+    "lat": 37.804816,
+    "lng": -122.41168,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783831765",
+    "cds": "38684783831765",
+    "name": "Galileo Academy of Science and Technology",
+    "lat": 37.803401,
+    "lng": -122.42408,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.5,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 6.0,
+      "grad": 4.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041040",
+    "cds": "38684786041040",
+    "name": "Garfield Elementary",
+    "lat": 37.8018,
+    "lng": -122.40673,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830437",
+    "cds": "38684783830437",
+    "name": "Gateway High",
+    "lat": 37.783129,
+    "lng": -122.43773,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780123265",
+    "cds": "38684780123265",
+    "name": "Gateway Middle",
+    "lat": 37.779439,
+    "lng": -122.436,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786059828",
+    "cds": "38684786059828",
+    "name": "Giannini (A.P.) Middle",
+    "lat": 37.751425,
+    "lng": -122.49702,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041073",
+    "cds": "38684786041073",
+    "name": "Glen Park Elementary",
+    "lat": 37.733107,
+    "lng": -122.43608,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586024780",
+    "cds": "21654586024780",
+    "name": "Glenwood Elementary",
+    "lat": 37.985628,
+    "lng": -122.47683,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041115",
+    "cds": "38684786041115",
+    "name": "Grattan Elementary",
+    "lat": 37.763858,
+    "lng": -122.45052,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041123",
+    "cds": "38684786041123",
+    "name": "Guadalupe Elementary",
+    "lat": 37.710438,
+    "lng": -122.43441,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 6.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653676024350",
+    "cds": "21653676024350",
+    "name": "Hall Middle",
+    "lat": 37.938874,
+    "lng": -122.52484,
+    "county": "Marin",
+    "district": "Larkspur-Corte Madera",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024491",
+    "cds": "21654176024491",
+    "name": "Hamilton TK-8",
+    "lat": 38.052726,
+    "lng": -122.53051,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040760",
+    "cds": "38684786040760",
+    "name": "Harte (Bret) Elementary",
+    "lat": 37.71861,
+    "lng": -122.38889,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117564",
+    "cds": "38684780117564",
+    "name": "Havard (Leola M.) Early Education",
+    "lat": 37.733772,
+    "lng": -122.38887,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21750020124578",
+    "cds": "21750020124578",
+    "name": "Hidden Valley Elementary",
+    "lat": 38.005577,
+    "lng": -122.57368,
+    "county": "Marin",
+    "district": "Ross Valley Elementary",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041156",
+    "cds": "38684786041156",
+    "name": "Hillcrest Elementary",
+    "lat": 37.729026,
+    "lng": -122.41924,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 2.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786059851",
+    "cds": "38684786059851",
+    "name": "Hoover (Herbert) Middle",
+    "lat": 37.74535,
+    "lng": -122.47031,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040984",
+    "cds": "38684786040984",
+    "name": "Huerta (Dolores) Elementary",
+    "lat": 37.740659,
+    "lng": -122.42559,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.7,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830197",
+    "cds": "38684783830197",
+    "name": "Independence High",
+    "lat": 37.763243,
+    "lng": -122.46382,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21733616024947",
+    "cds": "21733616024947",
+    "name": "Inverness Elementary",
+    "lat": 38.098472,
+    "lng": -122.85584,
+    "county": "Marin",
+    "district": "Shoreline Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586058622",
+    "cds": "21654586058622",
+    "name": "James B. Davidson Middle",
+    "lat": 37.965578,
+    "lng": -122.5269,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041230",
+    "cds": "38684786041230",
+    "name": "Jefferson Elementary",
+    "lat": 37.763555,
+    "lng": -122.47635,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780102103",
+    "cds": "38684780102103",
+    "name": "Jordan (June) School for Equity",
+    "lat": 37.719997,
+    "lng": -122.4255,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.5,
+    "indicators": {
+      "ela": 4.0,
+      "math": 2.0,
+      "elp": 2.0,
+      "grad": 6.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041008",
+    "cds": "38684786041008",
+    "name": "Key (Francis Scott) Elementary",
+    "lat": 37.758154,
+    "lng": -122.50249,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041602",
+    "cds": "38684786041602",
+    "name": "King (Thomas Starr) Elementary",
+    "lat": 37.752765,
+    "lng": -122.39935,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786059885",
+    "cds": "38684786059885",
+    "name": "King Jr. (Martin Luther) Academic Middle",
+    "lat": 37.727948,
+    "lng": -122.40491,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.7,
+    "indicators": {
+      "ela": 4.0,
+      "math": 2.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780101337",
+    "cds": "38684780101337",
+    "name": "KIPP Bayview Academy",
+    "lat": 37.71952,
+    "lng": -122.39637,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.7,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780137307",
+    "cds": "38684780137307",
+    "name": "KIPP Bayview Elementary",
+    "lat": 37.718359,
+    "lng": -122.38949,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780101352",
+    "cds": "38684780101352",
+    "name": "KIPP San Francisco Bay Academy",
+    "lat": 37.783165,
+    "lng": -122.43759,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780127530",
+    "cds": "38684780127530",
+    "name": "KIPP San Francisco College Preparatory",
+    "lat": 37.732378,
+    "lng": -122.38235,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 2.0,
+      "elp": null,
+      "grad": 6.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041305",
+    "cds": "38684786041305",
+    "name": "Lafayette Elementary",
+    "lat": 37.777608,
+    "lng": -122.49688,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653426024327",
+    "cds": "21653426024327",
+    "name": "Laguna Elementary",
+    "lat": 38.199459,
+    "lng": -122.71555,
+    "county": "Marin",
+    "district": "Laguna Joint Elementary",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653596024335",
+    "cds": "21653596024335",
+    "name": "Lagunitas Elementary",
+    "lat": 38.017501,
+    "lng": -122.67544,
+    "county": "Marin",
+    "district": "Lagunitas Elementary",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041321",
+    "cds": "38684786041321",
+    "name": "Lakeshore Alternative Elementary",
+    "lat": 37.730603,
+    "lng": -122.48615,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117580",
+    "cds": "38684780117580",
+    "name": "Las Americas Children Center",
+    "lat": 37.757128,
+    "lng": -122.41265,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040877",
+    "cds": "38684786040877",
+    "name": "Lau (Gordon J.) Elementary",
+    "lat": 37.793981,
+    "lng": -122.40868,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586024814",
+    "cds": "21654586024814",
+    "name": "Laurel Dell Elementary",
+    "lat": 37.964181,
+    "lng": -122.52586,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041339",
+    "cds": "38684786041339",
+    "name": "Lawton Alternative",
+    "lat": 37.757952,
+    "lng": -122.48958,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786089569",
+    "cds": "38684786089569",
+    "name": "Lee (Edwin and Anita) Newcomer",
+    "lat": 37.794905,
+    "lng": -122.40414,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786062053",
+    "cds": "38684786062053",
+    "name": "Lick (James) Middle",
+    "lat": 37.749543,
+    "lng": -122.43175,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830429",
+    "cds": "38684783830429",
+    "name": "Life Learning Academy Charter",
+    "lat": 37.77091,
+    "lng": -122.40479,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786102479",
+    "cds": "38684786102479",
+    "name": "Lilienthal (Claire) Elementary",
+    "lat": 37.803192,
+    "lng": -122.4435,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783833241",
+    "cds": "38684783833241",
+    "name": "Lincoln (Abraham) High",
+    "lat": 37.747259,
+    "lng": -122.48132,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653426024392",
+    "cds": "21653426024392",
+    "name": "Lincoln Union",
+    "lat": 38.148268,
+    "lng": -122.74419,
+    "county": "Marin",
+    "district": "Laguna Joint Elementary",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024509",
+    "cds": "21654176024509",
+    "name": "Loma Verde Elementary",
+    "lat": 38.065514,
+    "lng": -122.54619,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041362",
+    "cds": "38684786041362",
+    "name": "Longfellow Elementary",
+    "lat": 37.71046,
+    "lng": -122.44769,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783833407",
+    "cds": "38684783833407",
+    "name": "Lowell High",
+    "lat": 37.731044,
+    "lng": -122.48355,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.5,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": 6.0,
+      "grad": 6.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024517",
+    "cds": "21654176024517",
+    "name": "Lu Sutton Elementary",
+    "lat": 38.105237,
+    "lng": -122.5862,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 6.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653186024160",
+    "cds": "21653186024160",
+    "name": "Lucas Valley Elementary",
+    "lat": 38.029584,
+    "lng": -122.57336,
+    "county": "Marin",
+    "district": "Miller Creek Elementary",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024525",
+    "cds": "21654176024525",
+    "name": "Lynwood Elementary",
+    "lat": 38.086157,
+    "lng": -122.56191,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654662133254",
+    "cds": "21654662133254",
+    "name": "Madrone High Continuation",
+    "lat": 37.971711,
+    "lng": -122.5138,
+    "county": "Marin",
+    "district": "San Rafael City High",
+    "rating": 2.0,
+    "indicators": {
+      "ela": null,
+      "math": 2.0,
+      "elp": null,
+      "grad": 2.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117572",
+    "cds": "38684780117572",
+    "name": "Mahler (Theresa S.) Children Center",
+    "lat": 37.755547,
+    "lng": -122.428,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041586",
+    "cds": "38684786041586",
+    "name": "Malcolm X Academy",
+    "lat": 37.733734,
+    "lng": -122.38061,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 2.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21750026024277",
+    "cds": "21750026024277",
+    "name": "Manor Elementary",
+    "lat": 37.996481,
+    "lng": -122.5943,
+    "county": "Marin",
+    "district": "Ross Valley Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21102150113183",
+    "cds": "21102150113183",
+    "name": "Marin County Juvenile Court",
+    "lat": 38.026767,
+    "lng": -122.56879,
+    "county": "Marin",
+    "district": "Marin County Office of Education",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21746582190064",
+    "cds": "21746582190064",
+    "name": "Marin County ROP",
+    "lat": 38.013877,
+    "lng": -122.54941,
+    "county": "Marin",
+    "district": "Marin County ROP",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21102156069504",
+    "cds": "21102156069504",
+    "name": "Marin County Special Education",
+    "lat": 38.01371,
+    "lng": -122.55017,
+    "county": "Marin",
+    "district": "Marin County Office of Education",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654172132264",
+    "cds": "21654172132264",
+    "name": "Marin Oaks High",
+    "lat": 38.097792,
+    "lng": -122.57617,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21102152130037",
+    "cds": "21102152130037",
+    "name": "Marin's Community",
+    "lat": 38.013759,
+    "lng": -122.5502,
+    "county": "Marin",
+    "district": "Marin County Office of Education",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786062061",
+    "cds": "38684786062061",
+    "name": "Marina Middle",
+    "lat": 37.801671,
+    "lng": -122.43636,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 4.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830403",
+    "cds": "38684783830403",
+    "name": "Marshall (Thurgood) High",
+    "lat": 37.735717,
+    "lng": -122.40188,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.5,
+    "indicators": {
+      "ela": 2.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": 2.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041412",
+    "cds": "38684786041412",
+    "name": "Marshall Elementary",
+    "lat": 37.766679,
+    "lng": -122.41909,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653186024194",
+    "cds": "21653186024194",
+    "name": "Mary E. Silveira Elementary",
+    "lat": 38.037774,
+    "lng": -122.53986,
+    "county": "Marin",
+    "district": "Miller Creek Elementary",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 8.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041016",
+    "cds": "38684786041016",
+    "name": "McCoppin (Frank) Elementary",
+    "lat": 37.776283,
+    "lng": -122.46401,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041420",
+    "cds": "38684786041420",
+    "name": "McKinley Elementary",
+    "lat": 37.767229,
+    "lng": -122.43659,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117531",
+    "cds": "38684780117531",
+    "name": "McLaren (John) Children Centers",
+    "lat": 37.713557,
+    "lng": -122.42191,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040919",
+    "cds": "38684786040919",
+    "name": "Milk (Harvey) Civil Rights Elementary",
+    "lat": 37.759148,
+    "lng": -122.43634,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653916085187",
+    "cds": "21653916085187",
+    "name": "Mill Valley Middle",
+    "lat": 37.896608,
+    "lng": -122.5295,
+    "county": "Marin",
+    "district": "Mill Valley Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653186024202",
+    "cds": "21653186024202",
+    "name": "Miller Creek Middle",
+    "lat": 38.029548,
+    "lng": -122.54562,
+    "county": "Marin",
+    "district": "Miller Creek Elementary",
+    "rating": 9.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041438",
+    "cds": "38684786041438",
+    "name": "Miraloma Elementary",
+    "lat": 37.739309,
+    "lng": -122.45021,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780165480",
+    "cds": "38684780165480",
+    "name": "Mission Bay Elementary",
+    "lat": 37.769858,
+    "lng": -122.39522,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786089585",
+    "cds": "38684786089585",
+    "name": "Mission Education Center",
+    "lat": 37.742282,
+    "lng": -122.43106,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": null,
+      "math": 2.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783834082",
+    "cds": "38684783834082",
+    "name": "Mission High",
+    "lat": 37.761403,
+    "lng": -122.42728,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 2.0,
+      "elp": 2.0,
+      "grad": 4.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780123505",
+    "cds": "38684780123505",
+    "name": "Mission Preparatory",
+    "lat": 37.755441,
+    "lng": -122.40857,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041446",
+    "cds": "38684786041446",
+    "name": "Monroe Elementary",
+    "lat": 37.725224,
+    "lng": -122.43012,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.7,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786099154",
+    "cds": "38684786099154",
+    "name": "Moscone (George R.) Elementary",
+    "lat": 37.756242,
+    "lng": -122.4123,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041255",
+    "cds": "38684786041255",
+    "name": "Muir (John) Elementary",
+    "lat": 37.773688,
+    "lng": -122.42909,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 4.0,
+      "math": 8.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653676024376",
+    "cds": "21653676024376",
+    "name": "Neil Cummins Elementary",
+    "lat": 37.928831,
+    "lng": -122.52166,
+    "county": "Marin",
+    "district": "Larkspur-Corte Madera",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786097919",
+    "cds": "38684786097919",
+    "name": "New Traditions Elementary",
+    "lat": 37.77431,
+    "lng": -122.45032,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654096024483",
+    "cds": "21654096024483",
+    "name": "Nicasio",
+    "lat": 38.072982,
+    "lng": -122.70584,
+    "county": "Marin",
+    "district": "Nicasio",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117473",
+    "cds": "38684780117473",
+    "name": "Noriega Children Center",
+    "lat": 37.753466,
+    "lng": -122.50338,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654172130045",
+    "cds": "21654172130045",
+    "name": "Nova Education Center",
+    "lat": 38.097792,
+    "lng": -122.57617,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654172132256",
+    "cds": "21654172132256",
+    "name": "Novato Adult Education Center",
+    "lat": 38.098043,
+    "lng": -122.57647,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176113229",
+    "cds": "21654176113229",
+    "name": "Novato Charter",
+    "lat": 38.05572,
+    "lng": -122.52616,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654170122937",
+    "cds": "21654170122937",
+    "name": "Novato Early Intervention",
+    "lat": 38.094583,
+    "lng": -122.57149,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654172132272",
+    "cds": "21654172132272",
+    "name": "Novato High",
+    "lat": 38.090633,
+    "lng": -122.57293,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 5.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 6.0,
+      "elp": 2.0,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783834769",
+    "cds": "38684783834769",
+    "name": "O'Connell (John) High",
+    "lat": 37.759631,
+    "lng": -122.41468,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": 6.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653916024442",
+    "cds": "21653916024442",
+    "name": "Old Mill Elementary",
+    "lat": 37.905957,
+    "lng": -122.55345,
+    "county": "Marin",
+    "district": "Mill Valley Elementary",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024558",
+    "cds": "21654176024558",
+    "name": "Olive Elementary",
+    "lat": 38.108,
+    "lng": -122.55553,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 4.7,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041271",
+    "cds": "38684786041271",
+    "name": "Ortega (Jose) Elementary",
+    "lat": 37.716168,
+    "lng": -122.46625,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653916024459",
+    "cds": "21653916024459",
+    "name": "Park Elementary",
+    "lat": 37.917799,
+    "lng": -122.55341,
+    "county": "Marin",
+    "district": "Mill Valley Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041206",
+    "cds": "38684786041206",
+    "name": "Parker (Jean) Elementary",
+    "lat": 37.797323,
+    "lng": -122.4111,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041503",
+    "cds": "38684786041503",
+    "name": "Parks (Rosa) Elementary",
+    "lat": 37.783681,
+    "lng": -122.42945,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041065",
+    "cds": "38684786041065",
+    "name": "Peabody (George) Elementary",
+    "lat": 37.783947,
+    "lng": -122.46456,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024574",
+    "cds": "21654176024574",
+    "name": "Pleasant Valley Elementary",
+    "lat": 38.108007,
+    "lng": -122.61348,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786062079",
+    "cds": "38684786062079",
+    "name": "Presidio Middle",
+    "lat": 37.780831,
+    "lng": -122.4901,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024582",
+    "cds": "21654176024582",
+    "name": "Rancho Elementary",
+    "lat": 38.09375,
+    "lng": -122.57104,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041511",
+    "cds": "38684786041511",
+    "name": "Redding Elementary",
+    "lat": 37.789726,
+    "lng": -122.41921,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.7,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654822132587",
+    "cds": "21654822132587",
+    "name": "Redwood High",
+    "lat": 37.938165,
+    "lng": -122.53266,
+    "county": "Marin",
+    "district": "Tamalpais Union High",
+    "rating": 8.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654256024657",
+    "cds": "21654256024657",
+    "name": "Reed Elementary",
+    "lat": 37.880857,
+    "lng": -122.46538,
+    "county": "Marin",
+    "district": "Reed Union Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041487",
+    "cds": "38684786041487",
+    "name": "Revere (Paul) Elementary",
+    "lat": 37.737142,
+    "lng": -122.41317,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786089775",
+    "cds": "38684786089775",
+    "name": "Rooftop Elementary",
+    "lat": 37.754418,
+    "lng": -122.44388,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786059901",
+    "cds": "38684786059901",
+    "name": "Roosevelt Middle",
+    "lat": 37.782249,
+    "lng": -122.45895,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654336024673",
+    "cds": "21654336024673",
+    "name": "Ross Elementary",
+    "lat": 37.962399,
+    "lng": -122.55623,
+    "county": "Marin",
+    "district": "Ross Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21102150135350",
+    "cds": "21102150135350",
+    "name": "Ross Valley Charter",
+    "lat": 37.989788,
+    "lng": -122.59033,
+    "county": "Marin",
+    "district": "Marin County Office of Education",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38103893830445",
+    "cds": "38103893830445",
+    "name": "S.F. County Civic Center Secondary",
+    "lat": 37.780691,
+    "lng": -122.42308,
+    "county": "San Francisco",
+    "district": "San Francisco County Office of Education",
+    "rating": 8.0,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38103893830361",
+    "cds": "38103893830361",
+    "name": "S.F. County Court Woodside Learning Ctr",
+    "lat": 37.745756,
+    "lng": -122.45235,
+    "county": "San Francisco",
+    "district": "San Francisco County Office of Education",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38103893830395",
+    "cds": "38103893830395",
+    "name": "S.F. County Opportunity (Hilltop)",
+    "lat": 37.750447,
+    "lng": -122.40965,
+    "county": "San Francisco",
+    "district": "San Francisco County Office of Education",
+    "rating": 2.0,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": 2.0,
+      "grad": 2.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38103896069561",
+    "cds": "38103896069561",
+    "name": "S.F. County Special Education",
+    "lat": 37.743844,
+    "lng": -122.49989,
+    "county": "San Francisco",
+    "district": "San Francisco County Office of Education",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780119875",
+    "cds": "38684780119875",
+    "name": "S.F. International High",
+    "lat": 37.76172,
+    "lng": -122.40062,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 2.0,
+      "grad": 2.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654822134419",
+    "cds": "21654822134419",
+    "name": "San Andreas High (Continuation)",
+    "lat": 37.934352,
+    "lng": -122.52655,
+    "county": "Marin",
+    "district": "Tamalpais Union High",
+    "rating": 6.0,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": 6.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786093488",
+    "cds": "38684786093488",
+    "name": "San Francisco Community Alternative",
+    "lat": 37.725815,
+    "lng": -122.43262,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38745343890019",
+    "cds": "38745343890019",
+    "name": "San Francisco County ROP",
+    "lat": 37.775302,
+    "lng": -122.48436,
+    "county": "San Francisco",
+    "district": "San Francisco County ROP",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780123117",
+    "cds": "38684780123117",
+    "name": "San Francisco Public Montessori",
+    "lat": 37.792616,
+    "lng": -122.43354,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654170124081",
+    "cds": "21654170124081",
+    "name": "San Jose Middle",
+    "lat": 38.076571,
+    "lng": -122.57083,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654172133056",
+    "cds": "21654172133056",
+    "name": "San Marin High",
+    "lat": 38.119672,
+    "lng": -122.60875,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 7.5,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": 6.0,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117481",
+    "cds": "38684780117481",
+    "name": "San Miguel Children Center",
+    "lat": 37.721211,
+    "lng": -122.44475,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586024830",
+    "cds": "21654586024830",
+    "name": "San Pedro Elementary",
+    "lat": 37.975111,
+    "lng": -122.49003,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 2.7,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654662133205",
+    "cds": "21654662133205",
+    "name": "San Rafael Adult Education",
+    "lat": 37.999344,
+    "lng": -122.55423,
+    "county": "Marin",
+    "district": "San Rafael City High",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654662133262",
+    "cds": "21654662133262",
+    "name": "San Rafael High",
+    "lat": 37.970823,
+    "lng": -122.51327,
+    "county": "Marin",
+    "district": "San Rafael City High",
+    "rating": 5.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176024590",
+    "cds": "21654176024590",
+    "name": "San Ramon Elementary",
+    "lat": 38.119417,
+    "lng": -122.60403,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041545",
+    "cds": "38684786041545",
+    "name": "Sanchez Elementary",
+    "lat": 37.763967,
+    "lng": -122.43076,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041289",
+    "cds": "38684786041289",
+    "name": "Serra (Junipero) Elementary",
+    "lat": 37.736733,
+    "lng": -122.42113,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041560",
+    "cds": "38684786041560",
+    "name": "Sheridan Elementary",
+    "lat": 37.714331,
+    "lng": -122.45913,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041578",
+    "cds": "38684786041578",
+    "name": "Sherman Elementary",
+    "lat": 37.798273,
+    "lng": -122.4262,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654580121517",
+    "cds": "21654580121517",
+    "name": "Short Elementary",
+    "lat": 37.967625,
+    "lng": -122.53513,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654176058614",
+    "cds": "21654176058614",
+    "name": "Sinaloa Middle",
+    "lat": 38.105818,
+    "lng": -122.59702,
+    "county": "Marin",
+    "district": "Novato Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 6.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040851",
+    "cds": "38684786040851",
+    "name": "Sloat (Commodore) Elementary",
+    "lat": 37.731881,
+    "lng": -122.47096,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 8.0,
+      "elp": 8.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041594",
+    "cds": "38684786041594",
+    "name": "Spring Valley Elementary",
+    "lat": 37.794403,
+    "lng": -122.41899,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 6.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041529",
+    "cds": "38684786041529",
+    "name": "Stevenson (Robert Louis) Elementary",
+    "lat": 37.748857,
+    "lng": -122.4923,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117465",
+    "cds": "38684780117465",
+    "name": "Stockton (Commodore) Children Center",
+    "lat": 37.795046,
+    "lng": -122.40883,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653916024467",
+    "cds": "21653916024467",
+    "name": "Strawberry Point Elementary",
+    "lat": 37.89845,
+    "lng": -122.50463,
+    "county": "Marin",
+    "district": "Mill Valley Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586024863",
+    "cds": "21654586024863",
+    "name": "Sun Valley Elementary",
+    "lat": 37.985382,
+    "lng": -122.55021,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041610",
+    "cds": "38684786041610",
+    "name": "Sunnyside Elementary",
+    "lat": 37.730307,
+    "lng": -122.44879,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786113997",
+    "cds": "38684786113997",
+    "name": "Sunset Elementary",
+    "lat": 37.750743,
+    "lng": -122.49979,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041644",
+    "cds": "38684786041644",
+    "name": "Sutro Elementary",
+    "lat": 37.783932,
+    "lng": -122.47102,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 10.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654820100396",
+    "cds": "21654820100396",
+    "name": "Tamalpais Adult/Community Education",
+    "lat": 37.937671,
+    "lng": -122.52673,
+    "county": "Marin",
+    "district": "Tamalpais Union High",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654822133692",
+    "cds": "21654822133692",
+    "name": "Tamalpais High",
+    "lat": 37.891296,
+    "lng": -122.52724,
+    "county": "Marin",
+    "district": "Tamalpais Union High",
+    "rating": 8.7,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": 10.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653916024475",
+    "cds": "21653916024475",
+    "name": "Tamalpais Valley Elementary",
+    "lat": 37.874272,
+    "lng": -122.528,
+    "county": "Marin",
+    "district": "Mill Valley Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654822130078",
+    "cds": "21654822130078",
+    "name": "Tamiscal High (Alternative)",
+    "lat": 37.938158,
+    "lng": -122.53109,
+    "county": "Marin",
+    "district": "Tamalpais Union High",
+    "rating": 6.0,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": 6.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040943",
+    "cds": "38684786040943",
+    "name": "Taylor (Edward R.) Elementary",
+    "lat": 37.728,
+    "lng": -122.40733,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.7,
+    "indicators": {
+      "ela": 6.0,
+      "math": 4.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786115901",
+    "cds": "38684786115901",
+    "name": "Tenderloin Community",
+    "lat": 37.782061,
+    "lng": -122.41979,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.7,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654662134005",
+    "cds": "21654662134005",
+    "name": "Terra Linda High",
+    "lat": 37.999249,
+    "lng": -122.55111,
+    "county": "Marin",
+    "district": "San Rafael City High",
+    "rating": 6.5,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38769270132183",
+    "cds": "38769270132183",
+    "name": "The New School of San Francisco",
+    "lat": 37.801011,
+    "lng": -122.41509,
+    "county": "San Francisco",
+    "district": "SBE - The New School of San Francisco",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040935",
+    "cds": "38684786040935",
+    "name": "Thomas Edison Charter Academy",
+    "lat": 37.754937,
+    "lng": -122.4262,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21733616024921",
+    "cds": "21733616024921",
+    "name": "Tomales Elementary",
+    "lat": 38.245596,
+    "lng": -122.90155,
+    "county": "Marin",
+    "district": "Shoreline Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 10.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21733612134310",
+    "cds": "21733612134310",
+    "name": "Tomales High",
+    "lat": 38.24727,
+    "lng": -122.89507,
+    "county": "Marin",
+    "district": "Shoreline Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": null,
+      "math": 6.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117523",
+    "cds": "38684780117523",
+    "name": "Tule Elk Park Children Center",
+    "lat": 37.799407,
+    "lng": -122.43453,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041685",
+    "cds": "38684786041685",
+    "name": "Ulloa Elementary",
+    "lat": 37.737302,
+    "lng": -122.49995,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21653186024244",
+    "cds": "21653186024244",
+    "name": "Vallecito Elementary",
+    "lat": 38.005969,
+    "lng": -122.5506,
+    "county": "Marin",
+    "district": "Miller Creek Elementary",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21654586024772",
+    "cds": "21654586024772",
+    "name": "Venetia Valley K-8",
+    "lat": 38.000379,
+    "lng": -122.52381,
+    "county": "Marin",
+    "district": "San Rafael City Elementary",
+    "rating": 5.3,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041701",
+    "cds": "38684786041701",
+    "name": "Visitacion Valley Elementary",
+    "lat": 37.71268,
+    "lng": -122.41036,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786059919",
+    "cds": "38684786059919",
+    "name": "Visitacion Valley Middle",
+    "lat": 37.715632,
+    "lng": -122.41241,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 2.0,
+    "indicators": {
+      "ela": 2.0,
+      "math": 2.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21750026024731",
+    "cds": "21750026024731",
+    "name": "Wade Thomas Elementary",
+    "lat": 37.971099,
+    "lng": -122.56625,
+    "county": "Marin",
+    "district": "Ross Valley Elementary",
+    "rating": 10.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830205",
+    "cds": "38684783830205",
+    "name": "Wallenberg (Raoul) Traditional High",
+    "lat": 37.780171,
+    "lng": -122.44575,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 4.5,
+    "indicators": {
+      "ela": 6.0,
+      "math": 6.0,
+      "elp": 2.0,
+      "grad": 4.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783839081",
+    "cds": "38684783839081",
+    "name": "Washington (George) High",
+    "lat": 37.777781,
+    "lng": -122.49203,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 5.5,
+    "indicators": {
+      "ela": 4.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": 8.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786040893",
+    "cds": "38684786040893",
+    "name": "Webster (Daniel) Elementary",
+    "lat": 37.760489,
+    "lng": -122.39623,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 6.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 2.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684780117515",
+    "cds": "38684780117515",
+    "name": "Weill (Raphael) Children Center",
+    "lat": 37.783512,
+    "lng": -122.43013,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": null,
+    "indicators": {
+      "ela": null,
+      "math": null,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684783830031",
+    "cds": "38684783830031",
+    "name": "Wells (Ida B.) High",
+    "lat": 37.775392,
+    "lng": -122.43446,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 3.3,
+    "indicators": {
+      "ela": 4.0,
+      "math": 4.0,
+      "elp": null,
+      "grad": 2.0
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21733616024954",
+    "cds": "21733616024954",
+    "name": "West Marin Elementary",
+    "lat": 38.070257,
+    "lng": -122.80476,
+    "county": "Marin",
+    "district": "Shoreline Unified",
+    "rating": 5.0,
+    "indicators": {
+      "ela": 4.0,
+      "math": 6.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041727",
+    "cds": "38684786041727",
+    "name": "West Portal Elementary",
+    "lat": 37.743572,
+    "lng": -122.46468,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 7.3,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": 6.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-21750026024285",
+    "cds": "21750026024285",
+    "name": "White Hill Middle",
+    "lat": 38.002858,
+    "lng": -122.60625,
+    "county": "Marin",
+    "district": "Ross Valley Elementary",
+    "rating": 9.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786041131",
+    "cds": "38684786041131",
+    "name": "Yick Wo Elementary",
+    "lat": 37.801906,
+    "lng": -122.4163,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 8.0,
+      "math": 8.0,
+      "elp": null,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  },
+  {
+    "id": "cde-38684786113245",
+    "cds": "38684786113245",
+    "name": "Yu (Alice Fong) Elementary",
+    "lat": 37.759405,
+    "lng": -122.46931,
+    "county": "San Francisco",
+    "district": "San Francisco Unified",
+    "rating": 8.0,
+    "indicators": {
+      "ela": 10.0,
+      "math": 10.0,
+      "elp": 4.0,
+      "grad": null
+    },
+    "source": "cde:dashboard2025",
+    "rating_note": "Casita school score from CDE Dashboard 2025 colors (ELA, Math, EL Progress, Graduation); Blue=10 \u2026 Red=2; mean of indicators with a performance color. Not GreatSchools."
+  }
+]

@@ -62,4 +62,6 @@ source-include = [
     "scripts/**",
     "tests/**",
     "zensical.toml",
+    "src/casita/data/**",
+    "src/casita/prefs/**",
 ]

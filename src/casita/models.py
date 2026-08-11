@@ -59,6 +59,19 @@ class Listing(BaseModel):
     lat: float | None = None
     lng: float | None = None
     neighborhood_resolved: str | None = None  # computed from lat/lng, overrides `neighborhood`
+    # Offline location-context enrichments (see place_context.py).
+    transit_walk_min: int | None = None
+    nearest_transit_kind: str | None = None
+    nearest_transit_name: str | None = None
+    nearest_rail_m: int | None = None
+    grocery_walk_min: int | None = None
+    nearest_grocery_name: str | None = None
+    fire_hazard: str | None = None
+    earthquake_hazard: str | None = None
+    flood_hazard: str | None = None
+    school_rating: float | None = None
+    school_label: str | None = None
+    school_walk_min: int | None = None
     first_seen: datetime | None = None  # when this listing first entered the DB (set by storage)
     raw: dict = Field(default_factory=dict)
     scraped_at: datetime = Field(default_factory=datetime.utcnow)

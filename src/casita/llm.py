@@ -39,6 +39,7 @@ EXTRACT_MODEL = _model_name("CASITA_EXTRACT_MODEL", "gemini-3.1-pro-preview")
 RANK_MODEL = _model_name("CASITA_RANK_MODEL", "gemini-3.1-pro-preview")
 
 _client: genai.Client | None = None
+_config_err_printed = False
 
 
 def _get_client() -> genai.Client:
@@ -48,6 +49,10 @@ def _get_client() -> genai.Client:
     if _client is None:
         _client = genai.Client(vertexai=True, project=PROJECT, location=LOCATION)
     return _client
+
+
+def llm_configured() -> bool:
+    return bool(PROJECT)
 
 
 # ---------- schemas ----------
@@ -395,10 +400,13 @@ def _call_structured(
     model: str, system: str, prompt: str, schema: type[BaseModel],
     *, max_output_tokens: int | None = None,
 ) -> BaseModel | None:
+    global _config_err_printed
     try:
         client = _get_client()
     except RuntimeError as e:
-        print(f"  llm config err: {e}")
+        if not _config_err_printed:
+            print(f"  llm config err: {e}")
+            _config_err_printed = True
         return None
     # Don't cap output unless the caller insists. Gemini 2.5 supports 65k+ output
     # tokens; capping mid-response truncates JSON mid-string and the parser fails.
@@ -691,7 +699,17 @@ def rank_listings(
     # Fresh human signal the static policy hasn't absorbed yet. Empty on cold
     # start → content is byte-identical to the voteless baseline.
     examples = _preference_examples(conn)
-    content = (examples + "\n\n" if examples else "") + "Listings:\n" + body
+    try:
+        from .prefs import criteria_brief, load_prefs
+        criteria = criteria_brief(load_prefs())
+    except Exception:
+        criteria = ""
+    prefix = ""
+    if examples:
+        prefix += examples + "\n\n"
+    if criteria:
+        prefix += "ACTIVE PREFERENCE PROFILE:\n" + criteria + "\n\n"
+    content = prefix + "Listings:\n" + body
     result = _call_structured(RANK_MODEL, _RANK_SYSTEM, content, RankList)
     if result is None:
         return {}

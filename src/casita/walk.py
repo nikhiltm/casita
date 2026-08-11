@@ -4,12 +4,16 @@ Two anchor groups:
   - BEACHES: any of Baker / China / Ocean — used as "nearest beach".
   - BAKERIES: Arsicault (Inner Richmond) and Arizmendi (Inner Sunset).
 
-Real walking times via Google Routes API (computeRouteMatrix) when
-GOOGLE_MAPS_API_KEY is set; falls back to haversine × 1.3 ÷ 4.5 km/h
-when the key is missing or the call fails. Results cached in a dedicated
-local DB (~/.casita/routes_cache.sqlite, table `walk_cache`) keyed
-by rounded lat/lng — re-runs are free, including the publisher daemon's
-read-only renders (issue #4).
+Real walking/driving times via Google Routes API (computeRouteMatrix) when
+GOOGLE_MAPS_ROUTES_API_KEY (or legacy GOOGLE_MAPS_API_KEY) is set; falls
+back to haversine × 1.3 ÷ 4.5 km/h when the key is missing or the call
+fails. Results cached in a dedicated local DB
+(~/.casita/routes_cache.sqlite, table `walk_cache`) keyed by rounded
+lat/lng — re-runs are free, including the publisher daemon's read-only
+renders (issue #4).
+
+Place-context transit/grocery minutes reuse the same cache + Routes path
+via ensure_walk_minutes().
 """
 import math
 import os
@@ -92,6 +96,8 @@ _GRID_FACTOR = 1.30
 _DRIVE_SPEED_KMH = 45.0
 _DRIVE_GRID_FACTOR = 1.20
 _ROUTES_URL = "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix"
+# Set after 401/403/429 so one bad key or quota hit doesn't spam hundreds of errors.
+_routes_disabled_reason: str | None = None
 
 
 def _haversine_km(a_lat: float, a_lng: float, b_lat: float, b_lng: float) -> float:
@@ -131,7 +137,8 @@ _cache_connection_path: Path | None = None
 
 
 def _cache_db_path() -> Path:
-    return Path(os.environ.get("CASITA_ROUTE_CACHE_DB", str(_DEFAULT_CACHE_DB)))
+    raw = (os.environ.get("CASITA_ROUTE_CACHE_DB") or "").strip()
+    return Path(raw) if raw else _DEFAULT_CACHE_DB
 
 
 def _cache_conn() -> sqlite3.Connection:
@@ -140,6 +147,7 @@ def _cache_conn() -> sqlite3.Connection:
     if _cache_connection is None or _cache_connection_path != path:
         if _cache_connection is not None:
             _cache_connection.close()
+        path = path.expanduser().resolve()
         path.parent.mkdir(parents=True, exist_ok=True)
         _cache_connection = sqlite3.connect(path)
         _cache_connection_path = path
@@ -212,8 +220,129 @@ def _cache_put(fl, fn, tl, tn, minutes: int, source: str, mode: str = "walk") ->
 # ---------- Routes API ----------
 
 
+def routes_api_key() -> str | None:
+    """Routes API key; dedicated key preferred, legacy GOOGLE_MAPS_API_KEY as fallback."""
+    for name in ("GOOGLE_MAPS_ROUTES_API_KEY", "GOOGLE_MAPS_API_KEY"):
+        key = (os.environ.get(name) or "").strip()
+        if key:
+            return key
+    return None
+
+
+def places_api_key() -> str | None:
+    """Places / Embed key; dedicated key preferred, legacy GOOGLE_MAPS_API_KEY as fallback."""
+    for name in ("GOOGLE_MAPS_PLACES_API_KEY", "GOOGLE_MAPS_API_KEY"):
+        key = (os.environ.get(name) or "").strip()
+        if key:
+            return key
+    return None
+
+
 def _routes_api_enabled() -> bool:
-    return os.environ.get("CASITA_ROUTES_OFFLINE") != "1" and bool(os.environ.get("GOOGLE_MAPS_API_KEY"))
+    if _routes_disabled_reason:
+        return False
+    return os.environ.get("CASITA_ROUTES_OFFLINE") != "1" and bool(routes_api_key())
+
+
+def _disable_routes_for_run(reason: str) -> None:
+    """Stop calling Routes for the rest of this process; haversine fills gaps."""
+    global _routes_disabled_reason
+    if _routes_disabled_reason:
+        return
+    _routes_disabled_reason = reason
+    print(f"  routes api disabled for this run: {reason}")
+    if "429" in reason:
+        print(
+            "  → Rate/quota limit hit. Using haversine estimates for the rest of this run.\n"
+            "    Cached API rows stay; retry enrich later (or tomorrow) for more live Routes."
+        )
+    else:
+        print(
+            "  → Enable Routes API on the GCP project, allow it on GOOGLE_MAPS_ROUTES_API_KEY,\n"
+            "    and ensure billing is on. Falling back to haversine estimates."
+        )
+
+
+def _haversine_pair_minutes(
+    fl: float, fn: float, tl: float, tn: float, *, mode: str = "walk",
+) -> int:
+    km = _haversine_km(fl, fn, tl, tn)
+    if mode == "drive":
+        return max(1, round((km * _DRIVE_GRID_FACTOR / _DRIVE_SPEED_KMH) * 60))
+    return max(1, round((km * _GRID_FACTOR / _WALK_SPEED_KMH) * 60))
+
+
+def ensure_walk_minutes(
+    pairs: list[tuple[float, float, float, float]],
+    *,
+    mode: str = "walk",
+) -> dict[tuple[float, float, float, float], int]:
+    """Cache-first travel minutes for arbitrary origin→destination pairs.
+
+    Keys in the returned dict are rounded with `_rnd` (same grid as walk_cache).
+    When Routes is offline/unavailable, returns haversine estimates and does
+    not write them into the cache (so a later live key can still fill API rows).
+    """
+    out: dict[tuple[float, float, float, float], int] = {}
+    if not pairs:
+        return out
+
+    # origin_rnd -> (origin_raw, {dest_rnd: dest_raw})
+    pending: dict[
+        tuple[float, float],
+        tuple[tuple[float, float], dict[tuple[float, float], tuple[float, float]]],
+    ] = {}
+
+    for fl, fn, tl, tn in pairs:
+        key = (_rnd(fl), _rnd(fn), _rnd(tl), _rnd(tn))
+        if key in out:
+            continue
+        if not _routes_api_enabled():
+            # Offline / no key: haversine only — do not open the route cache DB
+            # (demo/tests may lack ~/.casita write access).
+            out[key] = _haversine_pair_minutes(fl, fn, tl, tn, mode=mode)
+            continue
+        cached = _cache_get(fl, fn, tl, tn, mode=mode)
+        if cached is not None:
+            out[key] = cached
+            continue
+        okey = (_rnd(fl), _rnd(fn))
+        if okey not in pending:
+            pending[okey] = ((fl, fn), {})
+        dests = pending[okey][1]
+        dkey = (_rnd(tl), _rnd(tn))
+        if dkey not in dests:
+            dests[dkey] = (tl, tn)
+
+    if not pending:
+        return out
+
+    print(f"  routes api ({mode}/context): {len(pending)} origins")
+    for _okey, ((fl, fn), dests) in pending.items():
+        dest_list = list(dests.values())
+        if not _routes_api_enabled():
+            for tl, tn in dest_list:
+                mins = _haversine_pair_minutes(fl, fn, tl, tn, mode=mode)
+                out[(_rnd(fl), _rnd(fn), _rnd(tl), _rnd(tn))] = mins
+            continue
+        for start in range(0, len(dest_list), 25):
+            chunk = dest_list[start:start + 25]
+            matrix = _call_routes_api([(fl, fn)], chunk, mode=mode)
+            api_ok = any(matrix and matrix[0][j] is not None for j in range(len(chunk)))
+            for j, (tl, tn) in enumerate(chunk):
+                mins = matrix[0][j] if matrix else None
+                if mins is None:
+                    mins = _haversine_pair_minutes(fl, fn, tl, tn, mode=mode)
+                    # Don't cache haversine after auth failures — retry later once Routes works.
+                    if _routes_api_enabled():
+                        _cache_put(fl, fn, tl, tn, mins, "haversine", mode=mode)
+                else:
+                    _cache_put(fl, fn, tl, tn, mins, "api", mode=mode)
+                out[(_rnd(fl), _rnd(fn), _rnd(tl), _rnd(tn))] = mins
+            if not api_ok and not _routes_api_enabled():
+                # Remaining pairs filled by the disabled branch on later origins.
+                break
+    return out
 
 
 def _call_routes_api(
@@ -221,7 +350,7 @@ def _call_routes_api(
     *, mode: str = "walk",
 ) -> list[list[int | None]]:
     """Returns matrix[i][j] = travel minutes from origins[i] to destinations[j]."""
-    api_key = os.environ.get("GOOGLE_MAPS_API_KEY")
+    api_key = routes_api_key()
     if not _routes_api_enabled() or not api_key:
         return [[None] * len(destinations) for _ in origins]
     travel_mode = "DRIVE" if mode == "drive" else "WALK"
@@ -239,10 +368,24 @@ def _call_routes_api(
     }
     try:
         r = httpx.post(_ROUTES_URL, json=body, headers=headers, timeout=15)
+        if r.status_code in (401, 403):
+            detail = (r.text or "")[:400].replace("\n", " ")
+            _disable_routes_for_run(f"HTTP {r.status_code} — {detail or r.reason_phrase}")
+            return [[None] * len(destinations) for _ in origins]
+        if r.status_code == 429:
+            # Quota / rate limit — stop hammering for this run; haversine fills gaps.
+            detail = (r.text or "")[:200].replace("\n", " ")
+            _disable_routes_for_run(
+                f"HTTP 429 Too Many Requests — falling back to estimates for this run"
+                + (f" ({detail})" if detail else "")
+            )
+            return [[None] * len(destinations) for _ in origins]
         r.raise_for_status()
         rows = r.json()
     except Exception as e:
-        print(f"  routes api err: {e}")
+        # One-line noise only; keep going with haversine for this batch.
+        if not _routes_disabled_reason:
+            print(f"  routes api err: {e}")
         return [[None] * len(destinations) for _ in origins]
 
     out: list[list[int | None]] = [[None] * len(destinations) for _ in origins]
@@ -269,22 +412,21 @@ def is_marin(L) -> bool:
     return L.lat is not None and L.lng is not None and L.lat > 37.84
 
 
-def populate_drive_for_marin(listings) -> dict[tuple[str, str], int]:
-    """For Marin listings, compute DRIVE time to every SF anchor (trails,
-    beaches, bakeries, SF center). Returns {(listing.key, anchor.name): minutes}.
+def populate_drive_for(listings) -> dict[tuple[str, str], int]:
+    """Compute DRIVE time from each listing to trail/beach/bakery/SF-center anchors.
 
-    Walking 25+ minutes to Baker Beach is nonsensical from Mill Valley — they'd
-    drive. This populates the matrix so the renderer can show drive-time rows.
+    Returns {(listing.key, anchor.name): minutes}. Used for Marin detail cards
+    and for drive-distance filters on every listing.
     """
-    marin = [L for L in listings if is_marin(L)]
-    if not marin:
+    with_coords = [L for L in listings if L.lat is not None and L.lng is not None]
+    if not with_coords:
         return {}
 
     anchors = BEACHES + BAKERIES + TRAILS + SF_CENTER
     result: dict[tuple[str, str], int] = {}
     pending_origins: list[tuple[float, float]] = []
     seen_origin: set[tuple[float, float]] = set()
-    for L in marin:
+    for L in with_coords:
         for a in anchors:
             cached = _cache_get(L.lat, L.lng, a.lat, a.lng, mode="drive")
             if cached is not None:
@@ -292,14 +434,12 @@ def populate_drive_for_marin(listings) -> dict[tuple[str, str], int]:
         key = (_rnd(L.lat), _rnd(L.lng))
         if key not in seen_origin:
             seen_origin.add(key)
-            # Only enqueue if anything is missing for this origin.
             if any(_cache_get(L.lat, L.lng, a.lat, a.lng, mode="drive") is None for a in anchors):
                 pending_origins.append((L.lat, L.lng))
 
-    if pending_origins:
+    if pending_origins and _routes_api_enabled():
         destinations = [(a.lat, a.lng) for a in anchors]
-        label = "routes api (drive)" if _routes_api_enabled() else "routes fallback (drive)"
-        print(f"  {label}: {len(pending_origins)} origins × {len(destinations)} anchors")
+        print(f"  routes api (drive): {len(pending_origins)} origins × {len(destinations)} anchors")
         for chunk_start in range(0, len(pending_origins), 25):
             chunk = pending_origins[chunk_start:chunk_start + 25]
             matrix = _call_routes_api(chunk, destinations, mode="drive")
@@ -308,25 +448,36 @@ def populate_drive_for_marin(listings) -> dict[tuple[str, str], int]:
                     mins = matrix[i][j]
                     if mins is None:
                         mins = _haversine_drive_minutes(fl, fn, anchors[j])
-                        _cache_put(fl, fn, tl, tn, mins, "haversine", mode="drive")
+                        if _routes_api_enabled():
+                            _cache_put(fl, fn, tl, tn, mins, "haversine", mode="drive")
                         continue
                     _cache_put(fl, fn, tl, tn, mins, "api", mode="drive")
 
-    # Re-read into result.
-    for L in marin:
+    for L in with_coords:
         for a in anchors:
-            m = _cache_get(L.lat, L.lng, a.lat, a.lng, mode="drive")
+            try:
+                m = _cache_get(L.lat, L.lng, a.lat, a.lng, mode="drive")
+            except Exception:
+                m = None
             if m is not None:
                 result[(L.key, a.name)] = m
+            elif (L.key, a.name) not in result:
+                # Offline / no cache: haversine estimate so filters still work.
+                result[(L.key, a.name)] = _haversine_drive_minutes(L.lat, L.lng, a)
     return result
 
 
+def populate_drive_for_marin(listings) -> dict[tuple[str, str], int]:
+    """Back-compat alias — drive matrix is now computed for all listings."""
+    return populate_drive_for(listings)
+
+
 def populate_drive_for_bakeries(listings):
-    """Kept for backwards compatibility — calls populate_drive_for_marin and
+    """Kept for backwards compatibility — calls populate_drive_for and
     returns the nearest-bakery summary. New callers should use
-    populate_drive_for_marin directly so they get all anchors.
+    populate_drive_for directly so they get all anchors.
     """
-    drive_map = populate_drive_for_marin(listings)
+    drive_map = populate_drive_for(listings)
     out: dict[str, tuple[Anchor, int]] = {}
     for L in listings:
         if not is_marin(L):

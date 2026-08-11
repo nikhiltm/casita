@@ -49,7 +49,10 @@ async def context(headless: bool = False, persistent: bool = True):
             try:
                 yield ctx
             finally:
-                await ctx.close()
+                try:
+                    await ctx.close()
+                except Exception:
+                    pass  # Ctrl+C / driver already gone — ignore close noise
         else:
             browser = await p.chromium.launch(
                 headless=headless,
@@ -65,5 +68,11 @@ async def context(headless: bool = False, persistent: bool = True):
             try:
                 yield ctx
             finally:
-                await ctx.close()
-                await browser.close()
+                try:
+                    await ctx.close()
+                except Exception:
+                    pass
+                try:
+                    await browser.close()
+                except Exception:
+                    pass

@@ -25,8 +25,11 @@ rows instead of calling the paid API.
 !!! warning "Google Maps cost"
 
     Live route calculations use the paid Google Maps Routes API when
-    `GOOGLE_MAPS_API_KEY` is set. The demo path is free because it renders from
-    cached `walk_cache` rows in the fixture. Set `CASITA_ROUTES_OFFLINE=1` to
+    `GOOGLE_MAPS_ROUTES_API_KEY` (or legacy `GOOGLE_MAPS_API_KEY`) is set.
+    That key also powers transit/grocery walk minutes during live enrich
+    (shortlist by straight-line distance, then rank with Routes). The demo
+    path is free because it renders from cached `walk_cache` rows in the
+    fixture and forces `CASITA_ROUTES_OFFLINE=1`. Set that flag yourself to
     force cached or haversine fallback behavior even when a Maps key exists.
 
 ## Ways This Could Go Further

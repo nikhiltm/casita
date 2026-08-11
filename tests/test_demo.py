@@ -34,8 +34,24 @@ def test_demo_fixture_renders_offline(tmp_path, monkeypatch):
     first_listing = listing_pages[0]
     assert f"/og/listing/{first_listing.stem}.png" in first_listing.read_text()
     assert (output_dir / "og" / "listing" / f"{first_listing.stem}.png").read_bytes().startswith(PNG_HEADER)
-    assert "/og/index.png" in result["out_html"].read_text()
+    index_html = result["out_html"].read_text()
+    assert "/og/index.png" in index_html
     assert (output_dir / "assets" / "favicon.svg").exists()
+    assert 'id="f-preset"' not in index_html
+    assert "Trail walk" in index_html
+    assert 'id="f-trail-drive"' in index_html
+    assert 'id="f-beds"' in index_html
+    assert 'id="f-baths"' in index_html
+    assert "data-transit-walk=" in index_html
+    assert "data-trail-drive=" in index_html
+    assert "data-beds=" in index_html
+    assert "data-fire=" in index_html
+    assert "data-grocery-walk=" in index_html
+    detail_html = first_listing.read_text()
+    assert "fire risk" in detail_html or "Fire risk" in detail_html or ">fire risk<" in detail_html
+    assert ">grocery<" in detail_html or ">Grocery<" in detail_html or "grocery" in detail_html.lower()
+    assert ">transit<" in detail_html or "transit" in detail_html.lower()
+    assert ">school<" in detail_html or "school" in detail_html.lower()
 
     local_refs = []
     for page in [result["out_html"], *listing_pages]:

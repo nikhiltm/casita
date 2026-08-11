@@ -38,6 +38,6 @@ from the local SQLite file, but it still deploys to Firebase; set
 !!! warning "Google Maps cost"
 
     `search` and `enrich` can eventually call `walk.py`, which uses the paid
-    Google Maps Routes API when `GOOGLE_MAPS_API_KEY` is set. The demo is free:
+    Google Maps Routes API when `GOOGLE_MAPS_ROUTES_API_KEY` is set. The demo is free:
     it reads cached route rows from `fixtures/demo.sqlite`. Without a Maps key,
     live route calculations fall back to haversine estimates.

@@ -41,16 +41,22 @@ async def _scrape(
     succeeded: list[str] = []
     async with context(headless=headless) as ctx:
         console.print("[bold]scraping zillow…[/bold]")
-        z = await zillow.scrape_all(ctx)
-        if z:
-            succeeded.append("zillow")
-        listings.extend(z)
+        try:
+            z = await zillow.scrape_all(ctx)
+            if z:
+                succeeded.append("zillow")
+            listings.extend(z)
+        except Exception as e:
+            console.print(f"[yellow]zillow failed: {e}[/yellow]")
 
         console.print("[bold]scraping craigslist…[/bold]")
-        c = await craigslist.scrape(ctx)
-        if c:
-            succeeded.append("craigslist")
-        listings.extend(c)
+        try:
+            c = await craigslist.scrape(ctx)
+            if c:
+                succeeded.append("craigslist")
+            listings.extend(c)
+        except Exception as e:
+            console.print(f"[yellow]craigslist failed: {e}[/yellow]")
 
         console.print("[bold]scraping zumper…[/bold]")
         try:
@@ -143,9 +149,16 @@ def search(headless: bool, concurrency: int, enrich_zillow: bool, refresh_cache:
         if CACHE_DIR.exists():
             shutil.rmtree(CACHE_DIR)
             console.print("[yellow]cache cleared[/yellow]")
-    listings, succeeded = asyncio.run(
-        _scrape(headless=headless, concurrency=concurrency, enrich_zillow=enrich_zillow)
-    )
+    try:
+        listings, succeeded = asyncio.run(
+            _scrape(headless=headless, concurrency=concurrency, enrich_zillow=enrich_zillow)
+        )
+    except KeyboardInterrupt:
+        console.print(
+            "\n[yellow]search interrupted[/yellow] — DB unchanged for this run. "
+            "Re-run the same command to continue; prior listings stay intact."
+        )
+        return
 
     def _apply():
         with storage.connect() as conn:
@@ -430,6 +443,18 @@ def enrich(force: bool, local: bool):
 
 
 def _enrich_impl(force: bool):
+    from . import llm as _llm
+
+    if not _llm.llm_configured():
+        console.print(
+            "[red]CASITA_GCP_PROJECT is not set[/red] — Gemini enrich needs a Vertex AI project.\n"
+            "  1) In GCP: create/select a project, enable Vertex AI API, auth with "
+            "`gcloud auth application-default login`\n"
+            "  2) In `.env`: set `CASITA_GCP_PROJECT=your-gcp-project-id`\n"
+            "  3) Re-run `uv run casita enrich --local`"
+        )
+        return
+
     with storage.connect() as conn:
         listings = storage.active_listings(conn)
         if not listings:
@@ -569,14 +594,33 @@ def _enrich_impl(force: bool):
                     print(f"  photo review err [{L.key}]: {e}")
                     continue
 
-        # 2) Walking-time matrix (Routes API, cached).
+        # 2) Offline location context — transit, risk, schools, grocery.
+        from . import place_context
+        console.print("[bold]location context:[/bold] transit / risk / schools / grocery")
+        place_context.enrich_listings(listings)
+        for L in listings:
+            conn.execute(
+                "UPDATE listings SET transit_walk_min=?, nearest_transit_kind=?, "
+                "nearest_transit_name=?, nearest_rail_m=?, grocery_walk_min=?, "
+                "nearest_grocery_name=?, fire_hazard=?, earthquake_hazard=?, "
+                "flood_hazard=?, school_rating=?, school_label=?, school_walk_min=? WHERE key=?",
+                (
+                    L.transit_walk_min, L.nearest_transit_kind, L.nearest_transit_name,
+                    L.nearest_rail_m, L.grocery_walk_min, L.nearest_grocery_name,
+                    L.fire_hazard, L.earthquake_hazard, L.flood_hazard,
+                    L.school_rating, L.school_label, L.school_walk_min, L.key,
+                ),
+            )
+        conn.commit()
+
+        # 3) Walking-time matrix (Routes API, cached).
         walk_map = walk.populate_for(listings)
 
-        # 3) Cross-listing ranking with household priorities.
+        # 4) Cross-listing ranking with household priorities.
         console.print("[bold]gemini ranking…[/bold]")
         ranks = llm.rank_listings(listings, walk_map, conn)
 
-        # 3a) Share-card blurbs — one per listing. Uses the post-rank state
+        # 4a) Share-card blurbs — one per listing. Uses the post-rank state
         # (so the blurb can reference llm_reason / severity) and persists.
         # Skipped for listings that already have a blurb unless --force.
         blurb_targets = [
@@ -1049,6 +1093,11 @@ def _generate_og_images(output_dir: Path, listings: list[Listing], run=None) -> 
 
 
 def _render_site(filename: str, output_dir: Path) -> dict[str, int | Path]:
+    from . import filters as _filters
+    from . import place_context
+    from . import prefs as _prefs
+
+    active_prefs = _prefs.load_prefs()
     with storage.connect() as conn:
         # Cross-source dedup across the whole active set BEFORE we render —
         # catches duplicates that landed in separate scrape runs.
@@ -1057,12 +1106,56 @@ def _render_site(filename: str, output_dir: Path) -> dict[str, int | Path]:
             console.print(f"[bold]dedup:[/bold] deactivated {deactivated} duplicate listings")
         status_rows = conn.execute("SELECT listing_key, status FROM listing_status").fetchall()
         status_map = {r[0]: r[1] for r in status_rows}
-        listings = rank(storage.active_listings(conn), status_map=status_map,
-                        vote_scores=_vote_scores(conn))
-        run = storage.latest_run(conn)
+        listings = storage.active_listings(conn)
+        # Fill context fields for older DBs / fixtures that predate enrichment.
+        need_ctx = [L for L in listings if L.lat is not None and L.transit_walk_min is None]
+        if need_ctx:
+            place_context.enrich_listings(need_ctx)
+            for L in need_ctx:
+                conn.execute(
+                    "UPDATE listings SET transit_walk_min=?, nearest_transit_kind=?, "
+                    "nearest_transit_name=?, nearest_rail_m=?, grocery_walk_min=?, "
+                    "nearest_grocery_name=?, fire_hazard=?, earthquake_hazard=?, "
+                    "flood_hazard=?, school_rating=?, school_label=?, school_walk_min=? WHERE key=?",
+                    (
+                        L.transit_walk_min, L.nearest_transit_kind, L.nearest_transit_name,
+                        L.nearest_rail_m, L.grocery_walk_min, L.nearest_grocery_name,
+                        L.fire_hazard, L.earthquake_hazard, L.flood_hazard,
+                        L.school_rating, L.school_label, L.school_walk_min, L.key,
+                    ),
+                )
         walk_map = walk.populate_for(listings)
-        drive_map = walk.populate_drive_for_marin(listings)
+        drive_map = walk.populate_drive_for(listings)
         drive_bakery_map = walk.populate_drive_for_bakeries(listings)
+        walk_minutes_for: dict[str, dict[str, int | None]] = {}
+        drive_minutes_for: dict[str, dict[str, int | None]] = {}
+        for L in listings:
+            nt = walk.nearest(walk_map, L.key, walk.TRAILS)
+            nb = walk.nearest(walk_map, L.key, walk.BEACHES)
+            nba = walk.nearest(walk_map, L.key, walk.BAKERIES)
+            walk_minutes_for[L.key] = {
+                "trail": nt[1] if nt else None,
+                "beach": nb[1] if nb else None,
+                "bakery": nba[1] if nba else None,
+            }
+            dt = walk.nearest(drive_map, L.key, walk.TRAILS)
+            db = walk.nearest(drive_map, L.key, walk.BEACHES)
+            dba = walk.nearest(drive_map, L.key, walk.BAKERIES)
+            drive_minutes_for[L.key] = {
+                "trail": dt[1] if dt else None,
+                "beach": db[1] if db else None,
+                "bakery": dba[1] if dba else None,
+            }
+        listings = _filters.apply_prefs(
+            listings,
+            active_prefs,
+            walk_map=walk_map,
+            status_map=status_map,
+            vote_scores=_vote_scores(conn),
+            walk_minutes_for=walk_minutes_for,
+            drive_minutes_for=drive_minutes_for,
+        )
+        run = storage.latest_run(conn)
         convo_map = {
             L.key: storage.conversation_state(conn, L.key)
             for L in listings
@@ -1168,11 +1261,21 @@ def _publish_impl(project: str | None, filename: str):
     default=DEMO_FIXTURE,
     help="SQLite fixture to render.",
 )
+@click.option(
+    "--prefs",
+    "prefs_file",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Preference profile JSON (default: classic / CASITA_PREFS).",
+)
 @click.option("--host", default="127.0.0.1", help="HTTP bind host.")
 @click.option("--port", default=8765, help="HTTP port; intentionally not 8000.")
-def demo(fixture: Path, host: str, port: int):
+def demo(fixture: Path, prefs_file: Path | None, host: str, port: int):
     """Render the committed fixture and serve it locally without credentials."""
     import shutil
+
+    if prefs_file is not None:
+        os.environ["CASITA_PREFS"] = str(prefs_file)
 
     output_dir = ROOT / "tmp" / "demo-site"
     demo_db = ROOT / "tmp" / "demo.sqlite"

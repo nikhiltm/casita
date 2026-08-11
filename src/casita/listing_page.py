@@ -279,7 +279,43 @@ def _render_kv(L: Listing, walk_map, drive_map, drive_bakery) -> str:
     if L.other_visible:
         rows.append(row("features", _esc(_scrub(L.other_visible)), "v"))
 
-    # Walk / drive times — same logic as the card.
+    # Neighborhood context — risk + nearest services (always walk minutes).
+    fire = (L.fire_hazard or "none").replace("_", " ")
+    quake = (L.earthquake_hazard or "unknown").replace("_", " ")
+    rows.append(row("fire risk", _esc(fire)))
+    rows.append(row("seismic", _esc(quake)))
+    if L.nearest_grocery_name or L.grocery_walk_min is not None:
+        gname = _esc(_scrub(L.nearest_grocery_name) or "Nearest grocery")
+        if L.grocery_walk_min is not None:
+            rows.append(row(
+                "grocery",
+                f'{gname} · {L.grocery_walk_min} min <span class="mode-word">walk</span>',
+                _walk_class(L.grocery_walk_min),
+            ))
+        else:
+            rows.append(row("grocery", gname))
+    if L.school_label or L.school_walk_min is not None or L.school_rating is not None:
+        sname = _esc(_scrub(L.school_label) or "Nearest school")
+        bits = [sname]
+        if L.school_rating is not None:
+            bits.append(f"Casita {L.school_rating:g}/10")
+        if L.school_walk_min is not None:
+            bits.append(f'{L.school_walk_min} min <span class="mode-word">walk</span>')
+        klass = _walk_class(L.school_walk_min) if L.school_walk_min is not None else "v"
+        rows.append(row("school", " · ".join(bits), klass))
+    if L.nearest_transit_name or L.transit_walk_min is not None:
+        kind = (L.nearest_transit_kind or "transit").replace("_", " ")
+        tname = _esc(_scrub(L.nearest_transit_name) or kind)
+        if L.transit_walk_min is not None:
+            rows.append(row(
+                "transit",
+                f'{tname} ({_esc(kind)}) · {L.transit_walk_min} min <span class="mode-word">walk</span>',
+                _walk_class(L.transit_walk_min),
+            ))
+        else:
+            rows.append(row("transit", f"{tname} ({_esc(kind)})"))
+
+    # Walk / drive times to curated anchors — same logic as the card.
     is_marin = L.lat is not None and L.lat > 37.84
     # Plain word suffixes — clearer than emoji and don't shift baseline.
     WALK = ""
@@ -562,10 +598,11 @@ def render_detail(L: Listing, conn: sqlite3.Connection, walk_map=None,
 
     # Google Street View embed — uses the Maps Embed API. The view defaults
     # to looking at the listing address. Only show when we have either an
-    # address or lat/lng.
-    import os as _os
+    # address or lat/lng. Prefer the Places-restricted key (Maps Embed must
+    # also be enabled on that key if you want Street View).
+    from .walk import places_api_key
     streetview_html = ""
-    sv_key = _os.environ.get("GOOGLE_MAPS_API_KEY")
+    sv_key = places_api_key()
     if sv_key:
         if L.lat is not None and L.lng is not None:
             sv_param = f"location={L.lat},{L.lng}"

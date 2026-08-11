@@ -1,0 +1,24 @@
+{
+  "name": "No car · quieter rail · budget",
+  "dog_policy_min": "dogs_ok",
+  "price": { "min": null, "max": 5500, "sort": "asc" },
+  "size": { "beds_min": null, "baths_min": null },
+  "near": {
+    "trail_max_walk_min": null,
+    "beach_max_walk_min": null,
+    "bakery_max_walk_min": null,
+    "grocery_max_walk_min": 15,
+    "trail_max_drive_min": null,
+    "beach_max_drive_min": null,
+    "bakery_max_drive_min": null
+  },
+  "transit": {
+    "access": { "enabled": true, "max_walk_min": 12, "kinds": ["bart", "muni_rail", "ferry"] },
+    "exposure": { "enabled": true, "min_rail_m": 150 }
+  },
+  "risk": {
+    "fire": { "mode": "exclude", "max_ok": "moderate" },
+    "earthquake": { "mode": "warn", "max_ok": "moderate" }
+  },
+  "schools": { "min_rating": 6 }
+}

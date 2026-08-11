@@ -1,0 +1,31 @@
+{
+  "bbox": {
+    "south": 37.7,
+    "west": -122.6,
+    "north": 37.98,
+    "east": -122.35
+  },
+  "notes": [
+    "Built by scripts/build_place_data.py from public GTFS/OSM/CalFIRE/Bay Area Metro sources.",
+    "No Google Maps Platform key required.",
+    "School scores: Casita composite from CDE Dashboard 2025 (ELA / Math / EL Progress / Graduation colors \u2192 2\u201310).",
+    "Flood risk intentionally omitted."
+  ],
+  "schools_cde": {
+    "year": 2025,
+    "count": 206,
+    "scored": 177,
+    "indicators": [
+      "ela",
+      "math",
+      "elp",
+      "grad"
+    ],
+    "builder": "scripts/build_schools_cde.py"
+  },
+  "google_places": {
+    "groceries": 281,
+    "schools": null,
+    "note": "Cached via scripts/build_place_data_google.py; demo reads files only."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Casita classic",
+  "dog_policy_min": null,
+  "price": { "min": null, "max": null, "sort": "default" },
+  "size": { "beds_min": null, "baths_min": null },
+  "near": {
+    "trail_max_walk_min": null,
+    "beach_max_walk_min": null,
+    "bakery_max_walk_min": null,
+    "grocery_max_walk_min": null,
+    "trail_max_drive_min": null,
+    "beach_max_drive_min": null,
+    "bakery_max_drive_min": null
+  },
+  "transit": {
+    "access": { "enabled": false, "max_walk_min": null, "kinds": ["bart", "muni_rail", "ferry"] },
+    "exposure": { "enabled": false, "min_rail_m": null }
+  },
+  "risk": {
+    "fire": { "mode": "ignore", "max_ok": "very_high" },
+    "earthquake": { "mode": "ignore", "max_ok": "higher" }
+  },
+  "schools": { "min_rating": null }
+}

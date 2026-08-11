@@ -1,0 +1,586 @@
+[
+  {
+    "id": "bart-M16-1",
+    "name": "Embarcadero",
+    "kind": "bart",
+    "lat": 37.792789,
+    "lng": -122.39708,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M20-1",
+    "name": "Montgomery Street",
+    "kind": "bart",
+    "lat": 37.789213,
+    "lng": -122.401642,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M30-1",
+    "name": "Powell Street",
+    "kind": "bart",
+    "lat": 37.784645,
+    "lng": -122.407387,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M40-1",
+    "name": "Civic Center / UN Plaza",
+    "kind": "bart",
+    "lat": 37.77945,
+    "lng": -122.413879,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M50-1",
+    "name": "16th Street / Mission",
+    "kind": "bart",
+    "lat": 37.765176,
+    "lng": -122.419755,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M60-1",
+    "name": "24th Street / Mission",
+    "kind": "bart",
+    "lat": 37.752422,
+    "lng": -122.418518,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M70-1",
+    "name": "Glen Park",
+    "kind": "bart",
+    "lat": 37.733269,
+    "lng": -122.433557,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M80-1",
+    "name": "Balboa Park",
+    "kind": "bart",
+    "lat": 37.721758,
+    "lng": -122.44751,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-M90-1",
+    "name": "Daly City",
+    "kind": "bart",
+    "lat": 37.706263,
+    "lng": -122.468922,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-R60-1",
+    "name": "Richmond",
+    "kind": "bart",
+    "lat": 37.936795,
+    "lng": -122.353004,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-16TH_1",
+    "name": "A 16TH & Mission SW Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.764742,
+    "lng": -122.420045,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-16TH_2",
+    "name": "B 16TH & Mission NE Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.765279,
+    "lng": -122.419338,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-16TH_3",
+    "name": "Elevator Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.765354,
+    "lng": -122.419554,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-24TH_2",
+    "name": "B 24TH & Mission NE Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.752484,
+    "lng": -122.418112,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-24TH_3",
+    "name": "A 24TH & Mission SW Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.751941,
+    "lng": -122.418827,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-BALB_1",
+    "name": "A2 John F Foran Fwy (Ramp) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.721979,
+    "lng": -122.447513,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-BALB_2",
+    "name": "A1 Geneva Ave Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.720819,
+    "lng": -122.447626,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-BALB_3",
+    "name": "B1 Geneva Ave Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.721182,
+    "lng": -122.447343,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-BALB_4",
+    "name": "B3 Geneva Ave Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.721329,
+    "lng": -122.44739,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-BALB_5",
+    "name": "B2 (Elevator) Geneva Ave Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.72124,
+    "lng": -122.447584,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-BALB_6",
+    "name": "B4 John F Foran Fwy (Ramp) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.721959,
+    "lng": -122.447327,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-CIVC_2",
+    "name": "A3 1150 Market Street - UN Plaza Stairs Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.77976,
+    "lng": -122.414251,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-CIVC_3",
+    "name": "B3 1150 Market Street Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.779526,
+    "lng": -122.413564,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-CIVC_4",
+    "name": "A4 Market Street & 7th Street (NW) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.780356,
+    "lng": -122.412901,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-CIVC_5",
+    "name": "B4 Market Street & 7th Street (NE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.780137,
+    "lng": -122.4128,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-CIVC_6",
+    "name": "A2 Market Street & Hyde Street (SW) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.778958,
+    "lng": -122.41467,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-CIVC_7",
+    "name": "B2 Market Street & 8th Street (SE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.778816,
+    "lng": -122.414477,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-DALY_1",
+    "name": "A John Daly, Junipero Serra Blvd Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.706132,
+    "lng": -122.469022,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-DALY_2",
+    "name": "East Parking Lot Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.705862,
+    "lng": -122.468787,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-DALY_3",
+    "name": "B De Long St, St Charles Ave Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.706509,
+    "lng": -122.468717,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-EMBR_1",
+    "name": "B1 Market & Spear Street (SE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.793528,
+    "lng": -122.395849,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-EMBR_2",
+    "name": "A1 Market & Drumm Street (NE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.793674,
+    "lng": -122.396029,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-EMBR_3",
+    "name": "A2 Market & Davis Street (North) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.792891,
+    "lng": -122.397023,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-EMBR_4",
+    "name": "B2 Market Street & Main Street (South) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.792897,
+    "lng": -122.396632,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-EMBR_5",
+    "name": "A3 Market Street & Front Street (NW) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.792203,
+    "lng": -122.397897,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-EMBR_6",
+    "name": "B3 Market Street & Fremont Street (SW) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.792077,
+    "lng": -122.397657,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-GLEN_1",
+    "name": "Main Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.733181,
+    "lng": -122.433884,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-MONT_1",
+    "name": "A1 Market & Post Street (NW) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.788924,
+    "lng": -122.40219,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-MONT_2",
+    "name": "B1 598 Market St (SW) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.788549,
+    "lng": -122.402159,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-MONT_3",
+    "name": "A2 Market & Montgomery Street (NE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.789184,
+    "lng": -122.401763,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-MONT_4",
+    "name": "B2 Market & 2nd Street (South) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.789412,
+    "lng": -122.401051,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-MONT_5",
+    "name": "A3 Sutter Street Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.789955,
+    "lng": -122.400724,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-MONT_6",
+    "name": "A4 Sansome Street Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.790508,
+    "lng": -122.400703,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-MONT_7",
+    "name": "B3 575 Market St (SE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.789821,
+    "lng": -122.400521,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_1",
+    "name": "A4 Market Street & 4th Street (NE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.786038,
+    "lng": -122.405664,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_2",
+    "name": "B4 Market Street & 4th Street (SE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.785909,
+    "lng": -122.40552,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_3",
+    "name": "A3 Stockton Street Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.785869,
+    "lng": -122.406354,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_4",
+    "name": "A2 Market Street & Ellis Street Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.785437,
+    "lng": -122.40644,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_5",
+    "name": "B3 Market Street & 4th Street (South) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.785261,
+    "lng": -122.406314,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_6",
+    "name": "B2 Market Street & 5th Street (NE) Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.784385,
+    "lng": -122.407423,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_7",
+    "name": "A1 899 Market St Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.784567,
+    "lng": -122.407783,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-POWL_8",
+    "name": "B1 Market Street & 5th Street Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.78372,
+    "lng": -122.408272,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-RICH_1",
+    "name": "B 19th Street / Civic Center Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.936846,
+    "lng": -122.353009,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "bart-RICH_2",
+    "name": "A Marina Way / 16th St Entrance / Exit",
+    "kind": "bart",
+    "lat": 37.936863,
+    "lng": -122.354169,
+    "source": "gtfs:bart"
+  },
+  {
+    "id": "ferry-building",
+    "name": "SF Ferry Building",
+    "lat": 37.7956,
+    "lng": -122.3933,
+    "kind": "ferry",
+    "source": "curated:ferry"
+  },
+  {
+    "id": "ferry-sausalito",
+    "name": "Sausalito Ferry",
+    "lat": 37.856,
+    "lng": -122.4785,
+    "kind": "ferry",
+    "source": "curated:ferry"
+  },
+  {
+    "id": "ferry-larkspur",
+    "name": "Larkspur Ferry",
+    "lat": 37.945,
+    "lng": -122.509,
+    "kind": "ferry",
+    "source": "curated:ferry"
+  },
+  {
+    "id": "ferry-tiburon",
+    "name": "Tiburon Ferry",
+    "lat": 37.8735,
+    "lng": -122.4555,
+    "kind": "ferry",
+    "source": "curated:ferry"
+  },
+  {
+    "id": "muni-n-judah-9th",
+    "name": "N Judah \u00b7 9th Ave",
+    "kind": "muni_rail",
+    "lat": 37.7658,
+    "lng": -122.4662,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-n-judah-19th",
+    "name": "N Judah \u00b7 19th Ave",
+    "kind": "muni_rail",
+    "lat": 37.7609,
+    "lng": -122.477,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-n-ocean",
+    "name": "N Judah \u00b7 Ocean Beach",
+    "kind": "muni_rail",
+    "lat": 37.7601,
+    "lng": -122.5095,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-l-15th",
+    "name": "L Taraval \u00b7 15th Ave",
+    "kind": "muni_rail",
+    "lat": 37.743,
+    "lng": -122.4735,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-l-46th",
+    "name": "L Taraval \u00b7 46th Ave",
+    "kind": "muni_rail",
+    "lat": 37.7415,
+    "lng": -122.5055,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-west-portal",
+    "name": "K/M/L West Portal",
+    "kind": "muni_rail",
+    "lat": 37.741,
+    "lng": -122.4657,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-j-20th",
+    "name": "J Church \u00b7 20th St",
+    "kind": "muni_rail",
+    "lat": 37.7585,
+    "lng": -122.4268,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-church",
+    "name": "Church Station",
+    "kind": "muni_rail",
+    "lat": 37.7677,
+    "lng": -122.4291,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-castro",
+    "name": "Castro Station",
+    "kind": "muni_rail",
+    "lat": 37.7626,
+    "lng": -122.4353,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-forest-hill",
+    "name": "Forest Hill Station",
+    "kind": "muni_rail",
+    "lat": 37.748,
+    "lng": -122.4592,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-van-ness",
+    "name": "Van Ness Station",
+    "kind": "muni_rail",
+    "lat": 37.775,
+    "lng": -122.4193,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-civic",
+    "name": "Civic Center Station",
+    "kind": "muni_rail",
+    "lat": 37.7799,
+    "lng": -122.4135,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-powell",
+    "name": "Powell Station",
+    "kind": "muni_rail",
+    "lat": 37.7844,
+    "lng": -122.4077,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-montgomery",
+    "name": "Montgomery Station",
+    "kind": "muni_rail",
+    "lat": 37.7894,
+    "lng": -122.4011,
+    "source": "curated:muni"
+  },
+  {
+    "id": "muni-embarcadero",
+    "name": "Embarcadero Station",
+    "kind": "muni_rail",
+    "lat": 37.793,
+    "lng": -122.3967,
+    "source": "curated:muni"
+  }
+]

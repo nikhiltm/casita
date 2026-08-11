@@ -21,7 +21,8 @@ def db_path() -> Path:
     cloud_sync uses this to point each verb at a GCS-pulled temp file
     without rewriting every storage.connect() call site.
     """
-    return Path(os.environ.get("CASITA_DB_PATH", str(_DEFAULT_DB_PATH)))
+    raw = (os.environ.get("CASITA_DB_PATH") or "").strip()
+    return Path(raw) if raw else _DEFAULT_DB_PATH
 
 
 # Module-level alias kept for callers that print the path; for sqlite
@@ -174,6 +175,10 @@ COLUMNS = [
     "description", "image_url", "photos_json", "lat", "lng", "raw_json",
     "light_quality", "view_quality", "condition_quality",
     "outdoor_visible", "other_visible", "visual_summary", "share_blurb", "share_token",
+    "transit_walk_min", "nearest_transit_kind", "nearest_transit_name", "nearest_rail_m",
+    "grocery_walk_min", "nearest_grocery_name",
+    "fire_hazard", "earthquake_hazard", "flood_hazard",
+    "school_rating", "school_label", "school_walk_min",
 ]
 
 
@@ -200,6 +205,18 @@ _NEW_COLUMNS: list[tuple[str, str, str]] = [
     ("listings", "share_token", "TEXT"),
     ("listings", "address_verified", "INTEGER NOT NULL DEFAULT 0"),
     ("listings", "contact_note", "TEXT"),
+    ("listings", "transit_walk_min", "INTEGER"),
+    ("listings", "nearest_transit_kind", "TEXT"),
+    ("listings", "nearest_transit_name", "TEXT"),
+    ("listings", "nearest_rail_m", "INTEGER"),
+    ("listings", "grocery_walk_min", "INTEGER"),
+    ("listings", "nearest_grocery_name", "TEXT"),
+    ("listings", "fire_hazard", "TEXT"),
+    ("listings", "earthquake_hazard", "TEXT"),
+    ("listings", "flood_hazard", "TEXT"),
+    ("listings", "school_rating", "REAL"),
+    ("listings", "school_label", "TEXT"),
+    ("listings", "school_walk_min", "INTEGER"),
 ]
 
 
@@ -265,6 +282,18 @@ def _listing_to_row(L: Listing) -> dict:
         "visual_summary": L.visual_summary,
         "share_blurb": L.share_blurb,
         "share_token": L.share_token,
+        "transit_walk_min": L.transit_walk_min,
+        "nearest_transit_kind": L.nearest_transit_kind,
+        "nearest_transit_name": L.nearest_transit_name,
+        "nearest_rail_m": L.nearest_rail_m,
+        "grocery_walk_min": L.grocery_walk_min,
+        "nearest_grocery_name": L.nearest_grocery_name,
+        "fire_hazard": L.fire_hazard,
+        "earthquake_hazard": L.earthquake_hazard,
+        "flood_hazard": L.flood_hazard,
+        "school_rating": L.school_rating,
+        "school_label": L.school_label,
+        "school_walk_min": L.school_walk_min,
     }
 
 
@@ -309,6 +338,18 @@ def _row_to_listing(row: sqlite3.Row) -> Listing:
         visual_summary=row["visual_summary"],
         share_blurb=row["share_blurb"],
         share_token=row["share_token"],
+        transit_walk_min=row["transit_walk_min"] if "transit_walk_min" in row.keys() else None,
+        nearest_transit_kind=row["nearest_transit_kind"] if "nearest_transit_kind" in row.keys() else None,
+        nearest_transit_name=row["nearest_transit_name"] if "nearest_transit_name" in row.keys() else None,
+        nearest_rail_m=row["nearest_rail_m"] if "nearest_rail_m" in row.keys() else None,
+        grocery_walk_min=row["grocery_walk_min"] if "grocery_walk_min" in row.keys() else None,
+        nearest_grocery_name=row["nearest_grocery_name"] if "nearest_grocery_name" in row.keys() else None,
+        fire_hazard=row["fire_hazard"] if "fire_hazard" in row.keys() else None,
+        earthquake_hazard=row["earthquake_hazard"] if "earthquake_hazard" in row.keys() else None,
+        flood_hazard=row["flood_hazard"] if "flood_hazard" in row.keys() else None,
+        school_rating=row["school_rating"] if "school_rating" in row.keys() else None,
+        school_label=row["school_label"] if "school_label" in row.keys() else None,
+        school_walk_min=row["school_walk_min"] if "school_walk_min" in row.keys() else None,
         first_seen=row["first_seen"] if "first_seen" in row.keys() else None,
     )
 

@@ -114,7 +114,10 @@ async def _extract_card(card) -> Listing | None:
 async def scrape(ctx: BrowserContext) -> list[Listing]:
     out: list[Listing] = []
     for url in SEARCH_URLS:
-        out.extend(await _scrape_one(ctx, url))
+        try:
+            out.extend(await _scrape_one(ctx, url))
+        except Exception as e:
+            print(f"  craigslist scrape err: {e}")
     return out
 
 
@@ -131,20 +134,23 @@ async def _scrape_one(ctx: BrowserContext, url: str) -> list[Listing]:
         await page.wait_for_timeout(1500)
 
         # Trigger lazy-loaded images by scrolling the page to the bottom in steps.
-        await page.evaluate(
-            """async () => {
-                const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-                let last = 0;
-                for (let i = 0; i < 30; i++) {
-                    window.scrollBy(0, 800);
-                    await sleep(80);
-                    if (window.scrollY === last) break;
-                    last = window.scrollY;
-                }
-                window.scrollTo(0, 0);
-            }"""
-        )
-        await page.wait_for_timeout(500)
+        try:
+            await page.evaluate(
+                """async () => {
+                    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+                    let last = 0;
+                    for (let i = 0; i < 30; i++) {
+                        window.scrollBy(0, 800);
+                        await sleep(80);
+                        if (window.scrollY === last) break;
+                        last = window.scrollY;
+                    }
+                    window.scrollTo(0, 0);
+                }"""
+            )
+            await page.wait_for_timeout(500)
+        except Exception as e:
+            print(f"  craigslist scroll skipped: {e}")
 
         cards = await page.locator(".cl-search-result").all()
         for card in cards:
@@ -166,7 +172,10 @@ async def _scrape_one(ctx: BrowserContext, url: str) -> list[Listing]:
         print(f"  craigslist: {len(out)} matched of {len(cards)} total")
         return out
     finally:
-        await page.close()
+        try:
+            await page.close()
+        except Exception:
+            pass
 
 
 _PHONE_RE = re.compile(

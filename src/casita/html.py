@@ -124,22 +124,23 @@ THEME_SWITCH_HTML = """<div class="theme-switch" role="radiogroup" aria-label="T
 </div>"""
 
 
+# Client-side index filters: prefs panel controls write into data-* on each card
+# (rendered in _card). prefsMatch() hides non-matching cards; no server round-trip.
+# Beds/baths are exact matches; price/school/rail use min thresholds; walk/drive
+# caps use ≤ minutes. prefs-shown updates live count beside the panel summary.
 SEARCH_JS = """<script>
 (function() {
   var input = document.getElementById('q');
   var countEl = document.getElementById('search-count');
   var chips = Array.from(document.querySelectorAll('.since-chip'));
   var dateInput = document.getElementById('since-date');
-  if (!input) return;
-  var cards = Array.from(document.querySelectorAll('.card'));
+  var grid = document.querySelector('main.grid');
+  if (!input || !grid) return;
+  var cards = Array.from(grid.querySelectorAll('.card'));
+  var dogRank = {no_dogs: 0, small_only: 1, dogs_ok: 2, large_ok: 3};
+  var fireRank = {none: 0, moderate: 1, high: 2, very_high: 3};
+  var quakeRank = {lower: 0, moderate: 1, higher: 2};
 
-  // sinceCutoff is a YYYY-MM-DD string ('' = any time). A card shows when it
-  // matches the text query AND its data-added date is >= the cutoff. Date
-  // strings compare lexically, so a plain string >= works for the cutoff.
-  // activeDays records which control owns the current cutoff: '' = the
-  // "Any time" chip, a preset string ('1'/'3'/'7') = that chip, or null = a
-  // custom date. Tracking it explicitly (vs re-deriving from the date) keeps
-  // the chip highlight stable across repaints / midnight rollover.
   var sinceCutoff = '';
   var activeDays = '';
   var DATE_RE = /^\\d{4}-\\d{2}-\\d{2}$/;
@@ -148,6 +149,25 @@ SEARCH_JS = """<script>
     var d = new Date();
     d.setDate(d.getDate() - n);
     return d.toISOString().slice(0, 10);
+  }
+
+  function numOrNull(el) {
+    if (!el || el.value === '' || el.value == null) return null;
+    var n = Number(String(el.value).replace(/[$,\\s]/g, ''));
+    return isFinite(n) ? n : null;
+  }
+
+  function cardNum(c, key) {
+    var raw = c.dataset[key];
+    if (raw === '' || raw == null) return null;
+    var n = Number(raw);
+    return isFinite(n) ? n : null;
+  }
+
+  function setCardVisible(c, match) {
+    c.classList.toggle('is-pref-hidden', !match);
+    c.hidden = !match;
+    c.style.display = match ? '' : 'none';
   }
 
   function syncHash(q) {
@@ -160,26 +180,128 @@ SEARCH_JS = """<script>
     }
   }
 
+  function prefsMatch(c) {
+    // Each control maps to a data-* attribute on <article class="card"> — see _card().
+    var dogMin = (document.getElementById('f-dog') || {}).value || '';
+    if (dogMin) {
+      var have = dogRank[c.dataset.dog || ''];
+      if (have == null || have < dogRank[dogMin]) return false;
+    }
+    var pmin = numOrNull(document.getElementById('f-price-min'));
+    var pmax = numOrNull(document.getElementById('f-price-max'));
+    var price = cardNum(c, 'price');
+    if (pmin != null && (price == null || price < pmin)) return false;
+    if (pmax != null && (price == null || price > pmax)) return false;
+
+    var bedsExact = numOrNull(document.getElementById('f-beds'));
+    if (bedsExact != null) {
+      // Exact bed count (2 beds does not include 3-beds).
+      var beds = cardNum(c, 'beds');
+      if (beds == null || beds !== bedsExact) return false;
+    }
+    var bathsExact = numOrNull(document.getElementById('f-baths'));
+    if (bathsExact != null) {
+      // Exact bath count (1.5 vs 2 are distinct).
+      var baths = cardNum(c, 'baths');
+      if (baths == null || baths !== bathsExact) return false;
+    }
+
+    function nearOk(id, datasetKey) {
+      var max = numOrNull(document.getElementById(id));
+      if (max == null) return true;
+      var v = c.dataset[datasetKey];
+      if (v === '' || v == null) return false;
+      return Number(v) <= max;
+    }
+    if (!nearOk('f-trail', 'trail')) return false;
+    if (!nearOk('f-beach', 'beach')) return false;
+    if (!nearOk('f-bakery', 'bakery')) return false;
+    if (!nearOk('f-trail-drive', 'trailDrive')) return false;
+    if (!nearOk('f-beach-drive', 'beachDrive')) return false;
+    if (!nearOk('f-bakery-drive', 'bakeryDrive')) return false;
+    if (!nearOk('f-grocery', 'groceryWalk')) return false;
+
+    var tMax = numOrNull(document.getElementById('f-transit'));
+    if (tMax != null) {
+      var tw = c.dataset.transitWalk;
+      if (tw === '' || tw == null || Number(tw) > tMax) return false;
+    }
+    var railMin = numOrNull(document.getElementById('f-rail'));
+    if (railMin != null) {
+      // Minimum meters from nearest rail (noise proxy): higher = farther from tracks.
+      var rm = c.dataset.railM;
+      if (rm === '' || rm == null || Number(rm) < railMin) return false;
+    }
+
+    function riskOk(selectId, datasetKey, rank) {
+      var modeEl = document.getElementById(selectId);
+      if (!modeEl || !modeEl.value) return true;
+      var maxOk = modeEl.value;
+      var sev = c.dataset[datasetKey] || Object.keys(rank)[0];
+      return (rank[sev] == null ? 0 : rank[sev]) <= (rank[maxOk] == null ? 99 : rank[maxOk]);
+    }
+    if (!riskOk('f-fire', 'fire', fireRank)) return false;
+    if (!riskOk('f-quake', 'quake', quakeRank)) return false;
+
+    var schoolMin = numOrNull(document.getElementById('f-school'));
+    if (schoolMin != null) {
+      // Casita CDE composite score on nearest school; higher is better (≈2–10).
+      var sr = cardNum(c, 'school');
+      if (sr == null || sr < schoolMin) return false;
+    }
+    return true;
+  }
+
+  function applySort(visible) {
+    var sort = (document.getElementById('f-price-sort') || {}).value || 'default';
+    if (sort === 'default') return;
+    visible.sort(function(a, b) {
+      var ap = a.dataset.price === '' ? null : Number(a.dataset.price);
+      var bp = b.dataset.price === '' ? null : Number(b.dataset.price);
+      if (ap == null && bp == null) return 0;
+      if (ap == null) return 1;
+      if (bp == null) return -1;
+      return sort === 'asc' ? ap - bp : bp - ap;
+    });
+    visible.forEach(function(c) { grid.appendChild(c); });
+  }
+
   function apply() {
     var q = (input.value || '').trim().toLowerCase();
     var tokens = q ? q.split(/\\s+/).filter(Boolean) : [];
     var shown = 0;
+    var visible = [];
     cards.forEach(function(c) {
       var hay = c.dataset.search || '';
       var textMatch = tokens.every(function(t) { return hay.indexOf(t) !== -1; });
       var added = c.dataset.added || '';
-      // No cutoff → show all; with a cutoff, an unknown date is treated as old.
       var dateMatch = !sinceCutoff || (added && added >= sinceCutoff);
-      var match = textMatch && dateMatch;
-      c.style.display = match ? '' : 'none';
-      if (match) shown++;
+      var match = textMatch && dateMatch && prefsMatch(c);
+      setCardVisible(c, match);
+      if (match) { shown++; visible.push(c); }
     });
+    applySort(visible);
     if (countEl) countEl.textContent = shown;
+    var prefsShown = document.getElementById('prefs-shown');
+    if (prefsShown) {
+      prefsShown.textContent = shown === cards.length
+        ? (shown + ' shown')
+        : (shown + ' of ' + cards.length + ' shown');
+    }
+    var empty = grid.querySelector('.empty');
+    if (shown === 0) {
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No listings match these filters.';
+        grid.appendChild(empty);
+      }
+    } else if (empty) {
+      empty.remove();
+    }
     syncHash(q);
   }
 
-  // Reflect the active cutoff in the chip / date-input pressed states, driven
-  // by activeDays (not by re-deriving the date — see note above).
   function paintControls() {
     chips.forEach(function(ch) {
       ch.setAttribute('aria-pressed', (activeDays !== null && ch.dataset.days === activeDays) ? 'true' : 'false');
@@ -194,7 +316,7 @@ SEARCH_JS = """<script>
 
   chips.forEach(function(ch) {
     ch.addEventListener('click', function() {
-      activeDays = ch.dataset.days;  // '' for Any, or '1'/'3'/'7'
+      activeDays = ch.dataset.days;
       sinceCutoff = activeDays === '' ? '' : daysAgoISO(parseInt(activeDays, 10));
       paintControls();
       apply();
@@ -204,25 +326,27 @@ SEARCH_JS = """<script>
     dateInput.addEventListener('change', function() {
       var v = dateInput.value || '';
       sinceCutoff = DATE_RE.test(v) ? v : '';
-      activeDays = sinceCutoff ? null : '';  // custom date owns it, or fall back to Any
+      activeDays = sinceCutoff ? null : '';
       paintControls();
       apply();
     });
   }
 
   input.addEventListener('input', apply);
+  Array.from(document.querySelectorAll('[data-pref-control]')).forEach(function(el) {
+    el.addEventListener('change', apply);
+    el.addEventListener('input', apply);
+  });
 
-  // Restore both filters from the URL hash on load (#q=...&since=YYYY-MM-DD).
   var raw = location.hash.replace(/^#/, '');
   raw.split('&').forEach(function(pair) {
     var kv = pair.split('=');
     if (kv[0] === 'q' && kv[1]) input.value = decodeURIComponent(kv[1].replace(/\\+/g, '%20'));
     if (kv[0] === 'since' && kv[1]) {
       var v = decodeURIComponent(kv[1]);
-      if (DATE_RE.test(v)) sinceCutoff = v;  // ignore malformed cutoffs
+      if (DATE_RE.test(v)) sinceCutoff = v;
     }
   });
-  // A restored cutoff is treated as a custom date unless it matches a preset.
   if (sinceCutoff) {
     activeDays = null;
     chips.forEach(function(ch) {
@@ -233,6 +357,7 @@ SEARCH_JS = """<script>
   apply();
 })();
 </script>"""
+
 
 
 SHARE_JS = """<script>
@@ -708,7 +833,7 @@ h1 {
   text-decoration: none;
   color: inherit;
 }
-.card.sev-filtered { opacity: 0.7; }
+.card.is-pref-hidden { display: none !important; }
 .card.eliminated   { opacity: 0.42; }
 .card.voted-up     { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 6px 18px var(--shadow); }
 .card.voted-pass   { opacity: 0.5; }
@@ -1218,6 +1343,55 @@ h1 {
   font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em;
   text-transform: uppercase; font-weight: 500;
 }
+.prefs-panel {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--card) 88%, var(--bg));
+}
+.prefs-panel > .prefs-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.prefs-panel summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.prefs-panel summary::-webkit-details-marker { display: none; }
+.prefs-shown {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.prefs-row {
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end;
+}
+.prefs-field {
+  display: flex; flex-direction: column; gap: 4px; min-width: 110px;
+}
+.prefs-field label {
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); font-weight: 500;
+}
+.prefs-field input, .prefs-field select {
+  background: var(--card); color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 10px;
+  font: inherit; font-size: 13px; min-width: 0;
+}
+.prefs-note {
+  font-size: 11px; color: var(--ink-3); line-height: 1.4;
+}
 .chip-row {
   display: flex; flex-wrap: wrap; gap: 6px;
 }
@@ -1386,7 +1560,55 @@ def _amenity_chips(L: Listing) -> list[str]:
     parking = (L.parking or "").lower()
     if any(w in parking for w in ("garage", "attached", "carport", "deeded", "covered")):
         chips.append("Garage")
-    return chips[:3]
+    if L.transit_walk_min is not None and L.nearest_transit_kind:
+        kind = L.nearest_transit_kind.replace("_", " ")
+        chips.append(f"{kind} · {L.transit_walk_min} min walk")
+    if L.grocery_walk_min is not None:
+        chips.append(f"Grocery · {L.grocery_walk_min} min walk")
+    if L.fire_hazard and L.fire_hazard not in ("none",):
+        chips.append(f"Fire · {L.fire_hazard.replace('_', ' ')}")
+    if L.earthquake_hazard and L.earthquake_hazard not in ("lower",):
+        chips.append(f"Seismic · {L.earthquake_hazard}")
+    if L.school_rating is not None:
+        bits = f"School · {L.school_rating:g}"
+        if L.school_walk_min is not None:
+            bits += f" · {L.school_walk_min} min walk"
+        chips.append(bits)
+    return chips[:6]
+
+
+def _walk_data_attrs(L: Listing, walk_map: dict | None) -> dict[str, str]:
+    """Nearest trail/beach/bakery walk minutes for client-side filters."""
+    out: dict[str, str] = {}
+    if walk_map is None:
+        return out
+    nt = nearest(walk_map, L.key, TRAILS)
+    nb = nearest(walk_map, L.key, BEACHES)
+    nba = nearest(walk_map, L.key, BAKERIES)
+    if nt:
+        out["trail"] = str(nt[1])
+    if nb:
+        out["beach"] = str(nb[1])
+    if nba:
+        out["bakery"] = str(nba[1])
+    return out
+
+
+def _drive_data_attrs(L: Listing, drive_map: dict | None) -> dict[str, str]:
+    """Nearest trail/beach/bakery drive minutes for client-side filters."""
+    out: dict[str, str] = {}
+    if drive_map is None:
+        return out
+    nt = nearest(drive_map, L.key, TRAILS)
+    nb = nearest(drive_map, L.key, BEACHES)
+    nba = nearest(drive_map, L.key, BAKERIES)
+    if nt:
+        out["trail"] = str(nt[1])
+    if nb:
+        out["beach"] = str(nb[1])
+    if nba:
+        out["bakery"] = str(nba[1])
+    return out
 
 
 def _card(L: Listing, walk_map: dict | None = None, convo: dict | None = None,
@@ -1528,9 +1750,39 @@ def _card(L: Listing, walk_map: dict | None = None, convo: dict | None = None,
         L.parking or "", L.laundry or "", L.yard_note or "",
         L.outdoor_visible or "", L.other_visible or "",
         L.dog_policy or "",
+        L.nearest_transit_kind or "", L.nearest_transit_name or "",
+        L.nearest_grocery_name or "", L.school_label or "",
+        L.fire_hazard or "", L.earthquake_hazard or "",
         L.contact_name or "", L.contact_phone or "",
     ]
     haystack = _esc(" | ".join(b for b in haystack_bits if b).lower())
+
+    walk_attrs = _walk_data_attrs(L, walk_map)
+    drive_attrs = _drive_data_attrs(L, drive_map)
+    # data-* contract for SEARCH_JS prefsMatch — keep camelCase keys in sync with JS.
+    data_bits = [
+        f'data-search="{haystack}"',
+        f'data-added="{added_date}"',
+        f'data-key="{_esc(L.key)}"',
+        f'data-dog="{_esc(L.dog_policy or "")}"',
+        f'data-price="{L.price if L.price is not None else ""}"',
+        f'data-beds="{L.beds if L.beds is not None else ""}"',
+        f'data-baths="{L.baths if L.baths is not None else ""}"',
+        f'data-transit-walk="{L.transit_walk_min if L.transit_walk_min is not None else ""}"',
+        f'data-transit-kind="{_esc(L.nearest_transit_kind or "")}"',
+        f'data-rail-m="{L.nearest_rail_m if L.nearest_rail_m is not None else ""}"',
+        f'data-grocery-walk="{L.grocery_walk_min if L.grocery_walk_min is not None else ""}"',
+        f'data-fire="{_esc(L.fire_hazard or "")}"',
+        f'data-quake="{_esc(L.earthquake_hazard or "")}"',
+        f'data-school="{L.school_rating if L.school_rating is not None else ""}"',
+        f'data-trail="{walk_attrs.get("trail", "")}"',
+        f'data-beach="{walk_attrs.get("beach", "")}"',
+        f'data-bakery="{walk_attrs.get("bakery", "")}"',
+        f'data-trail-drive="{drive_attrs.get("trail", "")}"',
+        f'data-beach-drive="{drive_attrs.get("beach", "")}"',
+        f'data-bakery-drive="{drive_attrs.get("bakery", "")}"',
+    ]
+    data_attr = " ".join(data_bits)
 
     # Fallback so cards with thin data still render something useful.
     fallback_title = ""
@@ -1540,7 +1792,7 @@ def _card(L: Listing, walk_map: dict | None = None, convo: dict | None = None,
         )
 
     return f"""
-<article class="card {sev_class}{elim_class}{feature_class}" data-search="{haystack}" data-added="{added_date}" data-key="{_esc(L.key)}">
+<article class="card {sev_class}{elim_class}{feature_class}" {data_attr}>
   {elim_banner_html}
   <div class="feature-media">{img_html}</div>
   <a class="card-body-link" href="{detail_href}">
@@ -1561,63 +1813,142 @@ def _card(L: Listing, walk_map: dict | None = None, convo: dict | None = None,
 """
 
 
-_FILTER_JS = """
-(function() {
-  const grid = document.querySelector('main.grid');
-  const cards = Array.from(grid.querySelectorAll('.card'));
-  const countEl = document.getElementById('count');
-  const dogChips = Array.from(document.querySelectorAll('.chip[data-filter="dog"]'));
-  const walkAnchor = document.getElementById('walk-anchor');
-  const walkChips = Array.from(document.querySelectorAll('.chip[data-filter="walk"]'));
+def _prefs_panel_html() -> str:
+    """Interactive filter panel on the index page.
 
-  function setDogState(value) {
-    dogChips.forEach(c => c.setAttribute('aria-pressed', c.dataset.value === value ? 'true' : 'false'));
-    applyFilters();
-  }
-  function setWalkState(value) {
-    walkChips.forEach(c => c.setAttribute('aria-pressed', c.dataset.value === value ? 'true' : 'false'));
-    applyFilters();
-  }
-  dogChips.forEach(c => c.addEventListener('click', () => setDogState(c.dataset.value)));
-  walkChips.forEach(c => c.addEventListener('click', () => setWalkState(c.dataset.value)));
-  walkAnchor.addEventListener('change', applyFilters);
-
-  function activeDog() {
-    const p = dogChips.find(c => c.getAttribute('aria-pressed') === 'true');
-    return p ? p.dataset.value : 'any';
-  }
-  function activeWalkMax() {
-    const p = walkChips.find(c => c.getAttribute('aria-pressed') === 'true');
-    return p ? parseInt(p.dataset.value, 10) : Infinity;
-  }
-
-  function applyFilters() {
-    const dog = activeDog();
-    const anchor = walkAnchor.value;     // 'beach' | 'arsicault' | 'arizmendi'
-    const maxMin = activeWalkMax();
-    let shown = 0;
-    cards.forEach(card => {
-      const dogOk = dog === 'any' || card.dataset.dog === dog;
-      const mins = parseInt(card.dataset[anchor] || '999', 10);
-      const walkOk = !isFinite(maxMin) || mins <= maxMin;
-      const visible = dogOk && walkOk;
-      card.style.display = visible ? '' : 'none';
-      if (visible) shown++;
-    });
-    countEl.textContent = shown;
-    let empty = grid.querySelector('.empty');
-    if (shown === 0) {
-      if (!empty) {
-        empty = document.createElement('div');
-        empty.className = 'empty';
-        empty.textContent = 'No listings match these filters.';
-        grid.appendChild(empty);
-      }
-    } else if (empty) {
-      empty.remove();
-    }
-  }
-})();
+    Controls use data-pref-control so SEARCH_JS wires input/change → apply().
+    User-facing notes at the bottom explain school score and rail distance semantics.
+    """
+    return """
+<details class="prefs-panel" open>
+  <summary>
+    <span>Preferences &amp; filters</span>
+    <span id="prefs-shown" class="prefs-shown"></span>
+  </summary>
+  <div class="prefs-body">
+  <div class="prefs-row">
+    <div class="prefs-field">
+      <label for="f-dog">Dogs</label>
+      <select id="f-dog" data-pref-control>
+        <option value="">Any</option>
+        <option value="dogs_ok">Dogs OK+</option>
+        <option value="large_ok">Large dogs OK</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="f-beds">Beds</label>
+      <select id="f-beds" data-pref-control>
+        <option value="">Any</option>
+        <option value="1">1 bed</option>
+        <option value="2">2 beds</option>
+        <option value="3">3 beds</option>
+        <option value="4">4 beds</option>
+        <option value="5">5 beds</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="f-baths">Baths</label>
+      <select id="f-baths" data-pref-control>
+        <option value="">Any</option>
+        <option value="1">1 bath</option>
+        <option value="1.5">1.5 baths</option>
+        <option value="2">2 baths</option>
+        <option value="2.5">2.5 baths</option>
+        <option value="3">3 baths</option>
+        <option value="3.5">3.5 baths</option>
+        <option value="4">4 baths</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="f-price-min">Min $/mo</label>
+      <input id="f-price-min" data-pref-control type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 4000">
+    </div>
+    <div class="prefs-field">
+      <label for="f-price-max">Max $/mo</label>
+      <input id="f-price-max" data-pref-control type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 6500">
+    </div>
+    <div class="prefs-field">
+      <label for="f-price-sort">Price sort</label>
+      <select id="f-price-sort" data-pref-control>
+        <option value="default">Default rank</option>
+        <option value="asc">Low → high</option>
+        <option value="desc">High → low</option>
+      </select>
+    </div>
+  </div>
+  <div class="prefs-row">
+    <div class="prefs-field">
+      <label for="f-trail">Trail walk ≤</label>
+      <input id="f-trail" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+    <div class="prefs-field">
+      <label for="f-beach">Beach walk ≤</label>
+      <input id="f-beach" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+    <div class="prefs-field">
+      <label for="f-bakery">Bakery walk ≤</label>
+      <input id="f-bakery" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+    <div class="prefs-field">
+      <label for="f-trail-drive">Trail drive ≤</label>
+      <input id="f-trail-drive" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+    <div class="prefs-field">
+      <label for="f-beach-drive">Beach drive ≤</label>
+      <input id="f-beach-drive" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+    <div class="prefs-field">
+      <label for="f-bakery-drive">Bakery drive ≤</label>
+      <input id="f-bakery-drive" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+  </div>
+  <div class="prefs-row">
+    <div class="prefs-field">
+      <label for="f-grocery">Grocery walk ≤</label>
+      <input id="f-grocery" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+    <div class="prefs-field">
+      <label for="f-transit">Transit walk ≤</label>
+      <input id="f-transit" data-pref-control type="number" min="1" placeholder="Off">
+    </div>
+    <div class="prefs-field">
+      <label for="f-rail">Rail ≥ m</label>
+      <input id="f-rail" data-pref-control type="number" min="0" placeholder="Off" title="Minimum meters from the nearest rail line. Higher = require more distance (quieter). Noise proxy only — not measured decibels.">
+    </div>
+    <div class="prefs-field">
+      <label for="f-fire">Fire max</label>
+      <select id="f-fire" data-pref-control>
+        <option value="">Ignore</option>
+        <option value="none">None</option>
+        <option value="moderate">≤ Moderate</option>
+        <option value="high">≤ High</option>
+        <option value="very_high">≤ Very high</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="f-quake">Seismic max</label>
+      <select id="f-quake" data-pref-control>
+        <option value="">Ignore</option>
+        <option value="lower">Lower</option>
+        <option value="moderate">≤ Moderate</option>
+        <option value="higher">≤ Higher</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="f-school">School score ≥</label>
+      <select id="f-school" data-pref-control title="Casita score from CA School Dashboard colors. Higher is better: Blue≈10, Green≈8, Yellow≈6, Orange≈4, Red≈2. Nearest school, not attendance zones.">
+        <option value="">Off</option>
+        <option value="4">4+ (weak+)</option>
+        <option value="6">6+ (mid+)</option>
+        <option value="8">8+ (strong)</option>
+        <option value="9">9+ (top)</option>
+        <option value="10">10 only</option>
+      </select>
+    </div>
+  </div>
+  <p class="prefs-note">Beds and baths are exact matches (2 beds hides 3-beds). Min/max $/mo still use a range. School score is Casita’s composite from California School Dashboard performance colors (ELA, Math, EL Progress, Graduation): higher is better — Blue≈10 down to Red≈2. It uses the nearest school with coords, not official attendance zones, and is not a GreatSchools rating. Rail ≥ m is a noise proxy: meters to the nearest rail line (Muni metro / BART / Caltrain-style tracks in the extract). Enter a minimum distance — higher numbers keep only homes farther from rail (quieter); e.g. 200 means “at least 200 m away.” This is not measured sound level. Walk filters use walking minutes; drive filters use driving minutes to the same trail / beach / bakery anchors. Grocery and transit are walk-only. Seismic uses liquefaction / hazard-zone data, not “earthquake-proof.” Fire uses CalFIRE FHSZ.</p>
+  </div>
+</details>
 """
 
 
@@ -1729,7 +2060,7 @@ def render(
       {THEME_SWITCH_HTML}
     </div>
   </div>
-  <p class="lede">A rental-search snapshot for a household with two large dogs: SF walkability, Marin drive times, trail access, and good bread nearby.</p>
+  <p class="lede">A rental-search snapshot for a household with two large dogs: SF walkability, Marin drive times, trail access, and good bread nearby. Preferences below make those assumptions filterable.</p>
   {stats_html}
   <div class="toolbar">
     <div class="search-box">
@@ -1746,6 +2077,7 @@ def render(
     </div>
     <div class="search-meta"><span id="search-count">{count}</span> of {count} shown · refreshed {ts}</div>
   </div>
+  {_prefs_panel_html()}
 </header>
 <main class="grid">
 {cards}

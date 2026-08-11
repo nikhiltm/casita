@@ -20,9 +20,24 @@ Key tables:
 | `llm_photo_reviews` | Cached Gemini photo review |
 | `walk_cache` | Cached walking/driving minutes by rounded coordinates |
 
+Location-context columns on `listings` (filled by `place_context.py` from
+committed `data/` extracts):
+
+| Column | Purpose |
+| --- | --- |
+| `transit_walk_min`, `nearest_transit_*`, `nearest_rail_m` | Transit access + rail-distance proxy |
+| `grocery_walk_min`, `nearest_grocery_name` | Nearest grocery walk |
+| `fire_hazard`, `earthquake_hazard` | CalFIRE / liquefaction-zone joins |
+| `flood_hazard` | Unused (flood risk omitted); column kept for DB compatibility |
+| `school_rating`, `school_label`, `school_walk_min` | Nearest-school Casita/CDE score + walk minutes |
+
+Preference profiles live in `src/casita/prefs/*.json` and are applied by
+`filters.py` (server render) and the index-page filter UI (client).
+
 The committed demo fixture is `fixtures/demo.sqlite`. It keeps enriched listing
-facts, photo reviews, and cached route rows. It removes private conversations,
-attachments, pending URLs, contact fields, and the chosen home.
+facts, photo reviews, cached route rows, and location-context columns. It
+removes private conversations, attachments, pending URLs, contact fields, and
+the chosen home.
 
 ## Ways This Could Go Further
 

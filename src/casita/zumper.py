@@ -44,6 +44,29 @@ def _validate_neighborhoods() -> None:
         extra = ", ".join(sorted(actual - expected)) or "none"
         raise RuntimeError(f"zumper neighborhood config drift: missing={missing}; extra={extra}")
 
+
+def _as_number(value: Any, *, prefer: str = "min") -> float | None:
+    """Coerce Zumper numeric fields that sometimes arrive as scalars or lists."""
+    if value is None or value is False:
+        return None
+    if isinstance(value, (list, tuple)):
+        nums = [n for n in (_as_number(v, prefer=prefer) for v in value) if n is not None]
+        if not nums:
+            return None
+        return min(nums) if prefer == "min" else max(nums)
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    if isinstance(value, str):
+        s = value.strip().replace(",", "")
+        if not s:
+            return None
+        try:
+            return float(s)
+        except ValueError:
+            return None
+    return None
+
+
 def _img_url(image_id: Any) -> str | None:
     if not image_id:
         return None
@@ -60,17 +83,16 @@ def _record_to_listing(rec: dict, neighborhood: str) -> Listing | None:
         return None
     url = rel_url if rel_url.startswith("http") else "https://www.zumper.com" + rel_url
 
-    price = rec.get("min_price") or rec.get("max_price")
-    beds = rec.get("min_bedrooms")
-    baths = rec.get("min_bathrooms") or rec.get("min_all_bathrooms")
-    sqft_raw = rec.get("min_square_feet")
-    sqft = (
-        int(sqft_raw)
-        if isinstance(sqft_raw, (int, float)) and 0 < sqft_raw < 100000
-        else None
+    price_n = _as_number(rec.get("min_price") or rec.get("max_price"), prefer="min")
+    beds_n = _as_number(rec.get("min_bedrooms"), prefer="min")
+    baths_n = _as_number(
+        rec.get("min_bathrooms") if rec.get("min_bathrooms") is not None else rec.get("min_all_bathrooms"),
+        prefer="min",
     )
-    lat = rec.get("lat")
-    lng = rec.get("lng")
+    sqft_n = _as_number(rec.get("min_square_feet"), prefer="min")
+    sqft = int(sqft_n) if sqft_n is not None and 0 < sqft_n < 100000 else None
+    lat = _as_number(rec.get("lat"), prefer="min")
+    lng = _as_number(rec.get("lng"), prefer="min")
     resolved = resolve_neighborhood(lat, lng) if lat and lng else None
 
     # Title: prefer the human one, fall back to address.
@@ -95,9 +117,9 @@ def _record_to_listing(rec: dict, neighborhood: str) -> Listing | None:
         address=address,
         neighborhood=neighborhood,
         neighborhood_resolved=resolved,
-        price=int(price) if price else None,
-        beds=float(beds) if beds is not None else None,
-        baths=float(baths) if baths is not None else None,
+        price=int(price_n) if price_n is not None else None,
+        beds=beds_n,
+        baths=baths_n,
         sqft=sqft,
         image_url=image_url,
         photos=photos,

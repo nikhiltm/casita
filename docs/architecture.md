@@ -14,6 +14,8 @@ CLI.
 | Sources | `zillow.py`, `craigslist.py`, `zumper.py`, `redfin.py` |
 | Source helpers | `browser.py`, `cache.py`, `dogs.py`, `geo.py`, `locations.py`, `photos.py` |
 | Enrichment and ranking | `llm.py`, `rank.py`, `walk.py`, `dedup.py` |
+| Preference profiles | `prefs.py`, `prefs/*.json`, `filters.py` |
+| Location context | `place_context.py`, `geo_join.py`, `data/*` (GTFS/OSM/CalFIRE extracts; flood omitted) |
 | Static rendering | `html.py`, `listing_page.py` |
 | Optional private deploy | `cloud_sync.py`, `publish` command |
 
